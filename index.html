@@ -1,0 +1,2647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Har Sahay Hospital - Compassionate Care & Clinical Excellence</title>
+  
+  <!-- Tailwind CSS CDN with Plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  
+  <!-- Material Symbols Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hospital: {
+              primary: '#0f4c81',     // Deep clinical blue from design system
+              accent: '#f9b13d',      // Golden accent for CTAs
+              teal: '#2eb5b0',        // Medical healing teal
+              surface: '#f9f9ff',     // Cooling off-white background
+              dim: '#cfdaf1',         // Soft blue highlight
+              bglight: '#f0f9fa'      // Tertiary teal-white for sections
+            },
+            'primary-container': '#0f4c81',
+            'secondary-container': '#7cf6f0',
+            'on-secondary-container': '#00706d',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          },
+          borderRadius: {
+            'custom': '12px',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Premium Animations & Style Overrides */
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Sticky Header on Scroll */
+    header {
+      transition: all 0.3s ease-in-out;
+    }
+    header.scrolled {
+      height: 70px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(15, 76, 129, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    header.scrolled .header-logo {
+      transform: scale(0.92);
+    }
+    
+    /* Hero Single Background (Still, no movement) */
+    .hero-bg-image {
+      transform: scale(1);
+    }
+    
+    /* Hero Slideshow Ken Burns effect */
+    .hero-slide {
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      transform: scale(1);
+    }
+    .hero-slide.active {
+      opacity: 1;
+      animation: kenBurns 8s linear forwards;
+    }
+    
+    @keyframes kenBurns {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.1);
+      }
+    }
+    
+    .hero-overlay {
+      background: linear-gradient(to right, rgba(15, 76, 129, 0.85) 30%, rgba(15, 76, 129, 0.45) 70%, rgba(15, 76, 129, 0.25) 100%);
+    }
+
+    /* Loading Entrance Animations */
+    .animate-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    .delay-100 { animation-delay: 100ms; }
+    .delay-200 { animation-delay: 200ms; }
+    .delay-300 { animation-delay: 300ms; }
+    .delay-400 { animation-delay: 400ms; }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* 3D Perspective Reviews Carousel */
+    .carousel-perspective {
+      perspective: 1000px;
+    }
+    .carousel-card {
+      transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transform-style: preserve-3d;
+    }
+    
+    /* FAQ Accordion Transition */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 200px; /* Safe upper bound */
+      padding-top: 1rem;
+    }
+    .faq-item.active .faq-chevron {
+      transform: rotate(180deg);
+    }
+    
+    /* Specialties tab line indicator */
+    .tab-btn {
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    /* Pulse badge for Wait-Time or Live indicators */
+    .pulse-dot {
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(46, 181, 176, 0.7);
+      }
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 8px rgba(46, 181, 176, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(46, 181, 176, 0);
+      }
+    }
+  </style>
+</head>
+<body class="bg-hospital-surface font-sans text-slate-700 antialiased">
+
+  <!-- ================= HEADER SECTION ================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm h-24 flex items-center transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 w-full flex items-center justify-between">
+      
+      <!-- Nav - Left -->
+      <nav class="hidden lg:flex items-center space-x-8 text-sm font-bold uppercase tracking-wider text-hospital-primary">
+        <a class="hover:text-hospital-teal transition-colors" href="#about">Discover Har Sahay</a>
+        <a class="hover:text-hospital-teal transition-colors" href="#location">Find Hospital</a>
+        <a class="hover:text-hospital-teal transition-colors" href="#specialties">Specialities</a>
+      </nav>
+      
+      <!-- Logo - Center -->
+      <a href="#" class="header-logo flex items-center gap-1 flex-shrink-0 transition-transform duration-300">
+        <img src="har_sahay_logo_v3.png" alt="Har Sahay Hospital Logo" class="h-20 w-20 object-contain" />
+        <div class="flex flex-col items-start">
+          <span class="text-xl font-extrabold text-hospital-primary tracking-tighter leading-none">HAR SAHAY</span>
+          <span class="text-[9px] font-bold text-hospital-teal tracking-[0.25em] mt-0.5 uppercase">Hospital</span>
+        </div>
+      </a>
+      
+      <!-- Nav - Right -->
+      <div class="flex items-center space-x-6">
+        <nav class="hidden lg:flex items-center space-x-8 text-sm font-bold uppercase tracking-wider text-hospital-primary">
+          <a class="hover:text-hospital-teal transition-colors" href="#facilities">Facilities</a>
+          <a class="hover:text-hospital-teal transition-colors" href="#faq">FAQ</a>
+        </nav>
+        
+        <!-- Utility Widgets -->
+        <div class="flex items-center space-x-4 border-l pl-6 border-slate-200">
+          <!-- Call Icon -->
+          <a href="tel:+91-7427855417" class="text-hospital-accent hover:scale-110 transition-transform" title="Call Us 24/7">
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"></path></svg>
+          </a>
+          
+          <!-- Search trigger -->
+          <button onclick="focusSearch()" class="bg-hospital-accent text-white p-2 rounded-full hover:bg-opacity-95 shadow-sm hover:scale-105 transition-all">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          </button>
+          
+          <!-- Emergency Code -->
+          <div class="hidden sm:flex flex-col items-center">
+            <a href="tel:1066" class="relative cursor-pointer hover:scale-105 transition-transform block" title="Call Emergency Hotline 1066">
+              <!-- Custom Animated Siren Warning Light SVG from reference image -->
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Siren Base -->
+                <path d="M6 18h12a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1z" fill="#475569" stroke="#475569" stroke-width="1.5" />
+                <!-- Siren Red Dome -->
+                <path d="M7 18v-3a5 5 0 0 1 10 0v3H7z" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" />
+                <!-- Rotating light rays with custom pulse animation -->
+                <line x1="12" y1="9" x2="12" y2="4" stroke="#dc2626" stroke-width="2" class="animate-pulse" />
+                <line x1="5" y1="12" x2="2" y2="10" stroke="#dc2626" stroke-width="2" class="animate-pulse" />
+                <line x1="19" y1="12" x2="22" y2="10" stroke="#dc2626" stroke-width="2" class="animate-pulse" />
+                <line x1="7" y1="7" x2="4" y2="4" stroke="#dc2626" stroke-width="2" class="animate-pulse" />
+                <line x1="17" y1="7" x2="20" y2="4" stroke="#dc2626" stroke-width="2" class="animate-pulse" />
+              </svg>
+              <span class="absolute -top-1 -right-2 bg-red-600 text-white rounded-full px-1 text-[8px] font-black">1066</span>
+            </a>
+          </div>
+          
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden text-hospital-primary hover:text-hospital-teal p-1">
+            <span class="material-symbols-outlined text-3xl">menu</span>
+          </button>
+        </div>
+      </div>
+      
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 bg-slate-900/60 z-50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="absolute top-0 right-0 w-80 bg-white h-full shadow-2xl p-6 transform translate-x-full transition-transform duration-300 flex flex-col">
+      <div class="flex items-center justify-between pb-6 border-b border-slate-100">
+        <span class="text-xl font-bold text-hospital-primary uppercase">Menu</span>
+        <button onclick="toggleMobileMenu()" class="text-slate-400 hover:text-red-500">
+          <span class="material-symbols-outlined text-3xl">close</span>
+        </button>
+      </div>
+      <nav class="flex flex-col space-y-6 pt-8 text-lg font-bold text-hospital-primary flex-1">
+        <a onclick="toggleMobileMenu()" class="hover:text-hospital-teal" href="#about">Discover Har Sahay</a>
+        <a onclick="toggleMobileMenu()" class="hover:text-hospital-teal" href="#location">Find Hospital</a>
+        <a onclick="toggleMobileMenu()" class="hover:text-hospital-teal" href="#specialties">Specialities</a>
+        <a onclick="toggleMobileMenu()" class="hover:text-hospital-teal" href="#facilities">Facilities</a>
+        <a onclick="toggleMobileMenu()" class="hover:text-hospital-teal" href="#faq">FAQ</a>
+        <a onclick="toggleMobileMenu()" class="hover:text-hospital-teal" href="#callback-section">Contact Callback</a>
+      </nav>
+      <div class="border-t border-slate-100 pt-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-slate-500">Emergency Support</span>
+          <span class="text-lg font-black text-red-600">1066</span>
+        </div>
+        <a href="tel:+91-7427855417" class="w-full bg-hospital-primary text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-opacity-95">
+          <span class="material-symbols-outlined text-sm">call</span> Call Helpline
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= DYNAMIC HERO SECTION (SPLIT LAYOUT) ================= -->
+  <main class="relative hero-container overflow-hidden bg-slate-950 mt-24 flex flex-col lg:flex-row">
+    
+    <!-- 1. Ambient Blurred Backdrop (Full Width, under left & right sides) -->
+    <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 bg-cover bg-center filter blur-2xl opacity-25 scale-105" style="background-image: url('har_sahay_real_building_v3.png'); transform: none; animation: none;"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/50 to-slate-950/70"></div>
+    </div>
+    
+    <!-- 2. Right Background Image Pane (Full Width to make building visible in background) -->
+    <div class="absolute inset-0 z-1">
+      <div class="hero-bg-image absolute inset-0 bg-cover" style="background-image: url('har_sahay_real_building_v3.png'); background-position: 75% 50%; transform: none; animation: none;"></div>
+      <div class="absolute inset-0 bg-black/20"></div>
+    </div>
+    
+    <!-- 3. Left Overlay / Full-Height Glassy Column (Layered above the background building image with high-fidelity glassmorphism) -->
+    <div class="relative z-10 w-full lg:w-[40%] h-full bg-[#0a2f44]/65 backdrop-blur-2xl flex flex-col justify-center px-6 md:px-12 lg:px-16 py-12 md:py-20 text-white min-h-[500px] lg:min-h-0 border-r border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]">
+      
+      <h1 class="text-3xl md:text-4xl font-light tracking-tight mb-8">
+        Har Sahay Hospital, Jaipur
+      </h1>
+      
+      <!-- Details grid with thin lines -->
+      <div class="space-y-4 text-sm text-white/90 mb-8 max-w-md">
+        <!-- Location -->
+        <div class="flex items-start justify-between border-b border-white/10 pb-3">
+          <div class="flex items-start flex-1 pr-4">
+            <span class="material-symbols-outlined text-white/80 mr-3 mt-0.5 text-xl">location_on</span>
+            <p class="leading-relaxed text-xs md:text-sm">
+              Pradhan Tower, Meena Wala Sirsi Rd, Kanakpura Bus Stand, Jaipur
+            </p>
+          </div>
+          <a class="flex items-center whitespace-nowrap text-xs font-bold text-white hover:underline" href="#location">
+            Get Direction <span class="ml-1 text-[10px]">↗</span>
+          </a>
+        </div>
+        
+        <!-- Contact Email -->
+        <div class="flex items-center border-b border-white/10 pb-3">
+          <span class="material-symbols-outlined text-white/80 mr-3 text-xl">mail</span>
+          <a class="hover:underline text-xs md:text-sm" href="mailto:info@harsahayhospital.com">info@harsahayhospital.com</a>
+        </div>
+        
+        <!-- Share feedback -->
+        <div class="flex items-center border-b border-white/10 pb-3">
+          <span class="material-symbols-outlined text-white/80 mr-3 text-xl">chat_bubble</span>
+          <a class="hover:underline text-xs md:text-sm" href="#callback-section">Share your Feedback</a>
+        </div>
+      </div>
+      
+      <!-- CTA Action Buttons -->
+      <div class="flex flex-wrap gap-4 max-w-md">
+        <a class="bg-[#f4be38] hover:bg-[#e0ad2f] text-[#0f4c81] px-6 py-3 rounded-full font-bold flex items-center gap-2 transition-all shadow-lg text-xs md:text-sm" href="tel:+91-7427855417">
+          <span class="material-symbols-outlined text-base">call</span> +91-7427855417
+        </a>
+        <button onclick="openBookingModal('General Medicine')" class="border border-white hover:bg-white/10 text-white px-6 py-3 rounded-full font-bold transition-all shadow-md text-xs md:text-sm flex items-center gap-1">
+          Book Appointment <span class="text-xs ml-1">↗</span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Right Container (Holds floating elements like Ratings) -->
+    <div class="absolute inset-y-0 right-0 left-0 lg:left-[40%] z-20 pointer-events-none">
+      
+      <!-- Ratings & Availability Badge in Lower Right with Glass-like texture -->
+      <div class="absolute bottom-2 right-8 bg-[#1a2d24]/90 backdrop-blur-md border border-white/10 rounded-lg p-6 text-white shadow-2xl min-w-[280px] flex justify-between items-center pointer-events-auto hidden md:flex">
+        <div>
+          <div class="flex text-amber-400 gap-0.5 mb-1.5">
+            <span class="material-symbols-outlined text-sm fill-1">star</span>
+            <span class="material-symbols-outlined text-sm fill-1">star</span>
+            <span class="material-symbols-outlined text-sm fill-1">star</span>
+            <span class="material-symbols-outlined text-sm fill-1">star</span>
+            <span class="material-symbols-outlined text-sm fill-1">star</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-100">4.7 Google Ratings</p>
+        </div>
+        <div class="h-10 w-px bg-white/20 mx-4"></div>
+        <div class="text-right">
+          <p class="text-[10px] uppercase text-white/60 font-bold tracking-wider mb-0.5">Available</p>
+          <p class="text-2xl font-black text-white">24/7</p>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+  
+  <!-- Search Bar Wrapper positioned outside main (between Hero and About sections) -->
+  <div class="relative z-30 -mt-8 px-4 pointer-events-auto">
+    <div class="max-w-3xl mx-auto">
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200 flex items-center p-2.5 focus-within:ring-2 focus-within:ring-hospital-primary transition-all">
+        <span class="material-symbols-outlined text-slate-400 ml-3">search</span>
+        <input id="hero-search-input" class="flex-1 px-4 py-2 text-slate-700 bg-transparent border-none focus:ring-0 placeholder-slate-400 text-xs md:text-sm outline-none" placeholder="Search Health Care Package, Specialities, Conditions ..." type="text" oninput="showSearchSuggestions()"/>
+        <button onclick="triggerSearch()" class="bg-[#007ba7] hover:bg-[#00668a] text-white w-10 h-10 rounded-full transition-all flex items-center justify-center flex-shrink-0 shadow-md mr-1">
+          <span class="material-symbols-outlined text-xl">search</span>
+        </button>
+      </div>
+      
+      <!-- Search suggestions dropdown -->
+      <div id="search-suggestions" class="absolute left-4 right-4 bg-white mt-2 rounded-xl shadow-xl max-w-3xl mx-auto border border-slate-100 hidden z-50 overflow-hidden">
+        <ul class="text-sm text-slate-700">
+          <li onclick="selectSuggestion('Specialities')" class="px-5 py-3 hover:bg-slate-50 cursor-pointer flex items-center justify-between border-b border-slate-100">
+            <div class="flex items-center"><span class="material-symbols-outlined text-slate-400 mr-3">medical_services</span> Discover Our Top Specialities</div>
+            <span class="text-xs text-slate-400">Section</span>
+          </li>
+          <li onclick="selectSuggestion('Cardiac Sciences')" class="px-5 py-3 hover:bg-slate-50 cursor-pointer flex items-center justify-between border-b border-slate-100">
+            <div class="flex items-center"><span class="material-symbols-outlined text-slate-400 mr-3">cardiology</span> Cardiac Sciences & Cardiology Procedures</div>
+            <span class="text-xs text-slate-400">Specialty</span>
+          </li>
+          <li onclick="selectSuggestion('Experts')" class="px-5 py-3 hover:bg-slate-50 cursor-pointer flex items-center justify-between border-b border-slate-100">
+            <div class="flex items-center"><span class="material-symbols-outlined text-slate-400 mr-3">person_play</span> Care Led By Experts (Meet Doctors)</div>
+            <span class="text-xs text-slate-400">Section</span>
+          </li>
+          <li onclick="selectSuggestion('ProHealth')" class="px-5 py-3 hover:bg-slate-50 cursor-pointer flex items-center justify-between">
+            <div class="flex items-center"><span class="material-symbols-outlined text-slate-400 mr-3">health_and_safety</span> Har Sahay ProHealth Super Sunday Package</div>
+            <span class="text-xs text-slate-400">Package</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= ABOUT SECTION ================= -->
+  <section id="about" class="bg-hospital-surface py-20 md:py-28 pt-24">
+    <div class="max-w-7xl mx-auto px-4">
+      
+      <!-- Headline & Description -->
+      <div class="flex flex-col lg:flex-row items-start justify-between gap-12 mb-20">
+        <div class="lg:w-1/3">
+          <h2 class="text-4xl md:text-5xl font-light text-slate-600 leading-tight">
+            About The <br/><span class="font-bold italic text-slate-800">Hospital</span>
+          </h2>
+        </div>
+        <div class="lg:w-2/3">
+          <p class="text-slate-600 leading-relaxed text-base md:text-lg">
+            Har Sahay Hospital, Jaipur is one of the most advanced Multi-Speciality Tertiary Care hospitals in Rajasthan. The hospital offers comprehensive and integrated super speciality services under one roof. Har Sahay Hospital at Jaipur has put together a team of renowned expert consultants to provide patients easy accessibility to advanced technologies for precise diagnosis and treatment. With 900+ daily OPD visits and 800 international patient consultations monthly avg, we continue solidifying our reputation for excellence in healthcare.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Stats Grid -->
+      <div id="stats-grid-container" class="grid grid-cols-2 md:grid-cols-5 gap-8">
+        <!-- Stat 1 -->
+        <div class="space-y-3 p-4 bg-white rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+          <div class="text-4xl md:text-5xl font-black text-hospital-primary stat-number" data-target="1" data-suffix="">0</div>
+          <div class="w-full h-1 bg-slate-100 relative rounded-full overflow-hidden">
+            <div class="stat-progress absolute left-0 top-0 h-full bg-hospital-teal" style="width: 0%" data-width="100%"></div>
+          </div>
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Hospital</div>
+        </div>
+        <!-- Stat 2 -->
+        <div class="space-y-3 p-4 bg-white rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+          <div class="text-4xl md:text-5xl font-black text-hospital-primary stat-number" data-target="7" data-suffix="">0</div>
+          <div class="w-full h-1 bg-slate-100 relative rounded-full overflow-hidden">
+            <div class="stat-progress absolute left-0 top-0 h-full bg-hospital-teal" style="width: 0%" data-width="85%"></div>
+          </div>
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Specialists</div>
+        </div>
+        <!-- Stat 3 -->
+        <div class="space-y-3 p-4 bg-white rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+          <div class="text-4xl md:text-5xl font-black text-hospital-primary stat-number" data-target="15" data-suffix="+">0</div>
+          <div class="w-full h-1 bg-slate-100 relative rounded-full overflow-hidden">
+            <div class="stat-progress absolute left-0 top-0 h-full bg-hospital-teal" style="width: 0%" data-width="70%"></div>
+          </div>
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Inpatient Beds</div>
+        </div>
+        <!-- Stat 4 -->
+        <div class="space-y-3 p-4 bg-white rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+          <div class="text-4xl md:text-5xl font-black text-hospital-primary stat-number" data-target="5" data-suffix="+">0</div>
+          <div class="w-full h-1 bg-slate-100 relative rounded-full overflow-hidden">
+            <div class="stat-progress absolute left-0 top-0 h-full bg-hospital-teal" style="width: 0%" data-width="60%"></div>
+          </div>
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Specialities</div>
+        </div>
+        <!-- Stat 5 -->
+        <div class="space-y-3 p-4 bg-white rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+          <div class="text-4xl md:text-5xl font-black text-hospital-primary stat-number" data-target="1000" data-suffix="+">0</div>
+          <div class="w-full h-1 bg-slate-100 relative rounded-full overflow-hidden">
+            <div class="stat-progress absolute left-0 top-0 h-full bg-hospital-teal" style="width: 0%" data-width="95%"></div>
+          </div>
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Patients Treated</div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+
+  <!-- ================= LOCATION & CONTACT SECTION ================= -->
+  <section id="location" class="bg-hospital-bglight py-20 md:py-28 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl md:text-5xl font-light text-slate-600 mb-12">
+        Hospital <span class="font-bold italic text-slate-800">Location</span>
+      </h2>
+      
+      <div class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col lg:flex-row min-h-[500px] border border-slate-100">
+        <!-- Map visual panel (Interactive Embedded Google Maps) -->
+        <div class="relative flex-1 bg-slate-200 overflow-hidden min-h-[450px]">
+          <iframe 
+            src="https://maps.google.com/maps?q=Har%20Sahay%20Hospital%20Jaipur&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+            class="w-full h-full border-0 absolute inset-0"
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <!-- Floating directional overlay badge -->
+          <div class="absolute top-4 right-4 z-10">
+            <a target="_blank" href="https://www.google.com/maps/place/Har+Sahay+Hospital+-+Multi-specialist+Healthcare+in+Jaipur+-+Orthopedics,+Pediatrics+in+Jaipur+-+Near+Kanakpura+Bus+Stand/@26.9243188,75.6954118,17z/data=!3m1!4b1!4m6!3m5!1s0x396c4d78dce5931b:0xdbec7132a9c5b618!8m2!3d26.9243141!4d75.7002774!16s%2Fg%2F11l_1by0zv?entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D" class="bg-white/95 hover:bg-white text-hospital-primary text-xs font-bold py-2.5 px-4 rounded-xl shadow-lg border border-slate-100 flex items-center gap-1.5 transition-all hover:scale-105 pointer-events-auto">
+              <span class="material-symbols-outlined text-base text-hospital-accent">open_in_new</span> Open in Google Maps
+            </a>
+          </div>
+        </div>
+        
+        <!-- Contact details panel -->
+        <div class="lg:w-[35%] bg-slate-50/50 p-8 md:p-12 flex flex-col justify-center border-l border-slate-100">
+          <h3 class="text-2xl font-bold text-slate-800 mb-2 leading-tight">Har Sahay Hospital, Jaipur</h3>
+          <p class="text-slate-500 text-sm mb-6 leading-relaxed">
+            Pradhan Tower, Meena Wala Sirsi Rd, Kanakpura Bus Stand, Jaipur
+          </p>
+          
+          <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <!-- Phone -->
+            <a href="tel:+91-7427855417" class="flex items-center text-[#0082a5] hover:text-[#006f8d] font-bold text-sm transition-colors">
+              <span class="material-symbols-outlined text-lg mr-1.5">call</span>
+              <span>+91-7427855417</span>
+            </a>
+            
+            <!-- Get Direction -->
+            <a target="_blank" href="https://www.google.com/maps/place/Har+Sahay+Hospital+-+Multi-specialist+Healthcare+in+Jaipur+-+Orthopedics,+Pediatrics+in+Jaipur+-+Near+Kanakpura+Bus+Stand/@26.9243188,75.6954118,17z/data=!3m1!4b1!4m6!3m5!1s0x396c4d78dce5931b:0xdbec7132a9c5b618!8m2!3d26.9243141!4d75.7002774!16s%2Fg%2F11l_1by0zv?entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D" class="flex items-center text-[#0082a5] hover:text-[#006f8d] font-bold text-sm transition-colors">
+              <span class="material-symbols-outlined text-lg mr-1.5">map</span>
+              <span>Get Direction</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERTS (DOCTORS) SECTION ================= -->
+  <section id="experts" class="bg-hospital-surface py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4">
+      
+      <!-- Header Area -->
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-16 gap-6">
+        <div class="max-w-2xl">
+          <h2 class="text-3xl md:text-5xl font-light text-slate-600 mb-2">Care Led By <span class="font-bold text-slate-800">Experts</span></h2>
+          <h3 class="text-2xl md:text-4xl font-light italic text-slate-500 mb-6">Driven By Compassion</h3>
+          <p class="text-slate-500 text-sm md:text-base leading-relaxed">
+            At Har Sahay Hospital, our world-class doctors combine deep expertise with compassion to deliver exceptional patient care and outcomes.
+          </p>
+        </div>
+        
+        <div class="flex items-center space-x-4 flex-shrink-0">
+          <a class="bg-hospital-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-opacity-95 transition-all text-sm shadow-sm" href="#specialties">
+            View Specialties
+          </a>
+          <!-- Navigation buttons for Doctor List -->
+          <div class="flex space-x-2">
+            <button onclick="shiftDoctors('left')" class="w-12 h-12 rounded-full border border-slate-300 flex items-center justify-center text-slate-500 hover:border-hospital-primary hover:text-hospital-primary transition-colors bg-white shadow-sm">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <button onclick="shiftDoctors('right')" class="w-12 h-12 rounded-full border border-slate-300 flex items-center justify-center text-slate-500 hover:border-hospital-primary hover:text-hospital-primary transition-colors bg-white shadow-sm">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Doctor Grid Wrapper (5 Real Specialists) -->
+      <div class="pb-4">
+        <div id="doctor-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full transition-transform duration-500">
+          
+          <!-- Card 1: Dr. Ajeet Bagra -->
+          <div id="doc-ajeet-bagra" class="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+            <div class="flex flex-1">
+              <div class="w-2/5 flex-shrink-0 bg-hospital-dim overflow-hidden relative">
+                <img alt="Dr. Ajeet Bagra" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" src="dr_ajeet_bagra.jpg"/>
+                <span class="absolute top-2 left-2 bg-emerald-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center">
+                  <span class="w-1 h-1 rounded-full bg-white mr-1 pulse-dot"></span> Available Today
+                </span>
+              </div>
+              <div class="flex-1 p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-bold text-slate-800 leading-snug">Dr. Ajeet Bagra</h4>
+                    <button onclick="shareProfile('Dr. Ajeet Bagra')" class="text-slate-400 hover:text-hospital-primary" title="Share profile">
+                      <span class="material-symbols-outlined text-lg">share</span>
+                    </button>
+                  </div>
+                  <p class="text-xs font-bold text-hospital-teal uppercase tracking-wider mb-2">Orthopaedics</p>
+                  <p class="text-xs text-slate-500 font-medium leading-relaxed mb-4">MBBS, MS (Orthopaedic) · Expert in Hand Surgery & Limb Reconstruction · Ex-Consultant SMS Hospital, Jaipur</p>
+                  <div class="flex items-center text-[10px] text-slate-500 font-bold">
+                    <span class="material-symbols-outlined text-xs mr-1 text-hospital-primary">home_health</span> Jaipur Unit
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex border-t border-slate-100 text-xs">
+              <button onclick="openBookingModal('Dr. Ajeet Bagra')" class="flex-1 bg-hospital-accent hover:bg-opacity-95 text-hospital-primary font-bold py-4 text-center transition-all flex items-center justify-center gap-1">
+                Book Appointment <span class="material-symbols-outlined text-sm">event</span>
+              </button>
+              <a class="flex-1 bg-slate-50 text-hospital-primary font-bold py-4 text-center border-l border-slate-100 hover:bg-slate-100 transition-all flex items-center justify-center gap-1" href="tel:+91-7427855417">
+                <span class="material-symbols-outlined text-sm">call</span> Call Now
+              </a>
+            </div>
+          </div>
+          
+          <!-- Card 2: Dr. Mandhata Sharma -->
+          <div id="doc-mandhata-sharma" class="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+            <div class="flex flex-1">
+              <div class="w-2/5 flex-shrink-0 bg-hospital-dim overflow-hidden relative">
+                <img alt="Dr. Mandhata Sharma" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" src="dr_mandhata_sharma.jpg"/>
+                <span class="absolute top-2 left-2 bg-emerald-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center">
+                  <span class="w-1 h-1 rounded-full bg-white mr-1 pulse-dot"></span> Available Today
+                </span>
+              </div>
+              <div class="flex-1 p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-bold text-slate-800 leading-snug">Dr. Mandhata Sharma</h4>
+                    <button onclick="shareProfile('Dr. Mandhata Sharma')" class="text-slate-400 hover:text-hospital-primary" title="Share profile">
+                      <span class="material-symbols-outlined text-lg">share</span>
+                    </button>
+                  </div>
+                  <p class="text-xs font-bold text-hospital-teal uppercase tracking-wider mb-2">ENT & Rhinoplasty</p>
+                  <p class="text-xs text-slate-500 font-medium leading-relaxed mb-4">MBBS, MS (MAMC, Delhi) · Rhinoplasty Surgeon · Endoscopic ENT & Head Neck Surgeon</p>
+                  <div class="flex items-center text-[10px] text-slate-500 font-bold">
+                    <span class="material-symbols-outlined text-xs mr-1 text-hospital-primary">home_health</span> Jaipur Unit
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex border-t border-slate-100 text-xs">
+              <button onclick="openBookingModal('Dr. Mandhata Sharma')" class="flex-1 bg-hospital-accent hover:bg-opacity-95 text-hospital-primary font-bold py-4 text-center transition-all flex items-center justify-center gap-1">
+                Book Appointment <span class="material-symbols-outlined text-sm">event</span>
+              </button>
+              <a class="flex-1 bg-slate-50 text-hospital-primary font-bold py-4 text-center border-l border-slate-100 hover:bg-slate-100 transition-all flex items-center justify-center gap-1" href="tel:+91-7427855417">
+                <span class="material-symbols-outlined text-sm">call</span> Call Now
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: Dr. Pramod -->
+          <div id="doc-pramod" class="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+            <div class="flex flex-1">
+              <div class="w-2/5 flex-shrink-0 bg-hospital-dim overflow-hidden relative">
+                <img alt="Dr. Pramod" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" src="dr_pramod.jpg"/>
+                <span class="absolute top-2 left-2 bg-emerald-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center">
+                  <span class="w-1 h-1 rounded-full bg-white mr-1 pulse-dot"></span> Available Today
+                </span>
+              </div>
+              <div class="flex-1 p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-bold text-slate-800 leading-snug">Dr. Pramod</h4>
+                    <button onclick="shareProfile('Dr. Pramod')" class="text-slate-400 hover:text-hospital-primary" title="Share profile">
+                      <span class="material-symbols-outlined text-lg">share</span>
+                    </button>
+                  </div>
+                  <p class="text-xs font-bold text-hospital-teal uppercase tracking-wider mb-2">Pediatrics</p>
+                  <p class="text-xs text-slate-500 font-medium leading-relaxed mb-4">MBBS (LHMC, Delhi), MD Pediatrics (UCMS & GTB Hospital, Delhi) · Senior Resident (AIIMS, Delhi) · Ex-Consultant (Max Hospital, New Delhi)</p>
+                  <div class="flex items-center text-[10px] text-slate-500 font-bold">
+                    <span class="material-symbols-outlined text-xs mr-1 text-hospital-primary">home_health</span> Jaipur Unit
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex border-t border-slate-100 text-xs">
+              <button onclick="openBookingModal('Dr. Pramod')" class="flex-1 bg-hospital-accent hover:bg-opacity-95 text-hospital-primary font-bold py-4 text-center transition-all flex items-center justify-center gap-1">
+                Book Appointment <span class="material-symbols-outlined text-sm">event</span>
+              </button>
+              <a class="flex-1 bg-slate-50 text-hospital-primary font-bold py-4 text-center border-l border-slate-100 hover:bg-slate-100 transition-all flex items-center justify-center gap-1" href="tel:+91-7427855417">
+                <span class="material-symbols-outlined text-sm">call</span> Call Now
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 4: Dr. Manish Bansal -->
+          <div id="doc-manish-bansal" class="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+            <div class="flex flex-1">
+              <div class="w-2/5 flex-shrink-0 bg-hospital-dim overflow-hidden relative">
+                <img alt="Dr. Manish Bansal" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" src="dr_manish_bansal.jpg"/>
+                <span class="absolute top-2 left-2 bg-emerald-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center">
+                  <span class="w-1 h-1 rounded-full bg-white mr-1 pulse-dot"></span> Available Today
+                </span>
+              </div>
+              <div class="flex-1 p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-bold text-slate-800 leading-snug">Dr. Manish Bansal</h4>
+                    <button onclick="shareProfile('Dr. Manish Bansal')" class="text-slate-400 hover:text-hospital-primary" title="Share profile">
+                      <span class="material-symbols-outlined text-lg">share</span>
+                    </button>
+                  </div>
+                  <p class="text-xs font-bold text-hospital-teal uppercase tracking-wider mb-2">General & Laparoscopic Surgery</p>
+                  <p class="text-xs text-slate-500 font-medium leading-relaxed mb-4">MBBS, MS General & Laparoscopic and Laser Surgeon</p>
+                  <div class="flex items-center text-[10px] text-slate-500 font-bold">
+                    <span class="material-symbols-outlined text-xs mr-1 text-hospital-primary">home_health</span> Jaipur Unit
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex border-t border-slate-100 text-xs">
+              <button onclick="openBookingModal('Dr. Manish Bansal')" class="flex-1 bg-hospital-accent hover:bg-opacity-95 text-hospital-primary font-bold py-4 text-center transition-all flex items-center justify-center gap-1">
+                Book Appointment <span class="material-symbols-outlined text-sm">event</span>
+              </button>
+              <a class="flex-1 bg-slate-50 text-hospital-primary font-bold py-4 text-center border-l border-slate-100 hover:bg-slate-100 transition-all flex items-center justify-center gap-1" href="tel:+91-7427855417">
+                <span class="material-symbols-outlined text-sm">call</span> Call Now
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 5: Dr. Dharmendra -->
+          <div id="doc-dharmendra" class="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col border border-slate-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+            <div class="flex flex-1">
+              <div class="w-2/5 flex-shrink-0 bg-hospital-dim overflow-hidden relative">
+                <img alt="Dr. Dharmendra" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" src="dr_dharmendra.jpg"/>
+                <span class="absolute top-2 left-2 bg-emerald-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center">
+                  <span class="w-1 h-1 rounded-full bg-white mr-1 pulse-dot"></span> Available Today
+                </span>
+              </div>
+              <div class="flex-1 p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-bold text-slate-800 leading-snug">Dr. Dharmendra</h4>
+                    <button onclick="shareProfile('Dr. Dharmendra')" class="text-slate-400 hover:text-hospital-primary" title="Share profile">
+                      <span class="material-symbols-outlined text-lg">share</span>
+                    </button>
+                  </div>
+                  <p class="text-xs font-bold text-hospital-teal uppercase tracking-wider mb-2">General Medicine</p>
+                  <p class="text-xs text-slate-500 font-medium leading-relaxed mb-4">MBBS, MD Medicine · General Physician & Consultant</p>
+                  <div class="flex items-center text-[10px] text-slate-500 font-bold">
+                    <span class="material-symbols-outlined text-xs mr-1 text-hospital-primary">home_health</span> Jaipur Unit
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex border-t border-slate-100 text-xs">
+              <button onclick="openBookingModal('Dr. Dharmendra')" class="flex-1 bg-hospital-accent hover:bg-opacity-95 text-hospital-primary font-bold py-4 text-center transition-all flex items-center justify-center gap-1">
+                Book Appointment <span class="material-symbols-outlined text-sm">event</span>
+              </button>
+              <a class="flex-1 bg-slate-50 text-hospital-primary font-bold py-4 text-center border-l border-slate-100 hover:bg-slate-100 transition-all flex items-center justify-center gap-1" href="tel:+91-7427855417">
+                <span class="material-symbols-outlined text-sm">call</span> Call Now
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+  <!-- ================= SPECIALITIES TABS SECTION ================= -->
+  <section id="specialties" class="bg-hospital-bglight py-20 md:py-28 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row items-start justify-between gap-8 mb-16">
+        <div class="lg:w-1/3">
+          <h2 class="text-4xl md:text-5xl font-light text-slate-600 leading-tight">
+            Discover Our Top <br/><span class="font-bold italic text-slate-800">Specialities</span>
+          </h2>
+        </div>
+        <div class="lg:w-2/3">
+          <p class="text-slate-600 leading-relaxed text-base md:text-lg">
+            Experience world-class healthcare at Har Sahay's specialized centres of medical excellence where cutting-edge innovation and expert care set new global standards in clinical outcomes.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Specialties Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Panel: Specialty vertical button tab list -->
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
+          <div class="flex flex-col divide-y divide-slate-100" id="specialty-tabs-list">
+            
+            <button onclick="switchSpecialty('laparoscopic')" id="btn-laparoscopic" class="tab-btn flex items-center justify-between p-5 border-l-4 border-hospital-primary bg-slate-50 text-hospital-primary font-bold w-full text-left">
+              <div class="flex items-center">
+                <span class="material-symbols-outlined mr-3 text-hospital-primary">ecg</span>
+                <span>General & Laparoscopic Surgery</span>
+              </div>
+              <span class="material-symbols-outlined text-xs">arrow_forward_ios</span>
+            </button>
+            
+            <button onclick="switchSpecialty('orthopedic')" id="btn-orthopedic" class="tab-btn flex items-center justify-between p-5 border-l-4 border-transparent hover:bg-slate-50 transition-colors text-slate-600 w-full text-left">
+              <div class="flex items-center">
+                <span class="material-symbols-outlined mr-3">physical_therapy</span>
+                <span>Orthopedic</span>
+              </div>
+              <span class="material-symbols-outlined text-xs">arrow_forward_ios</span>
+            </button>
+            
+            <button onclick="switchSpecialty('hand')" id="btn-hand" class="tab-btn flex items-center justify-between p-5 border-l-4 border-transparent hover:bg-slate-50 transition-colors text-slate-600 w-full text-left">
+              <div class="flex items-center">
+                <span class="material-symbols-outlined mr-3">back_hand</span>
+                <span>Hand Surgery</span>
+              </div>
+              <span class="material-symbols-outlined text-xs">arrow_forward_ios</span>
+            </button>
+            
+            <button onclick="switchSpecialty('ent')" id="btn-ent" class="tab-btn flex items-center justify-between p-5 border-l-4 border-transparent hover:bg-slate-50 transition-colors text-slate-600 w-full text-left">
+              <div class="flex items-center">
+                <span class="material-symbols-outlined mr-3">visibility</span>
+                <span>ENT & Rhinoplasty</span>
+              </div>
+              <span class="material-symbols-outlined text-xs">arrow_forward_ios</span>
+            </button>
+            
+            <button onclick="switchSpecialty('neurosurgery')" id="btn-neurosurgery" class="tab-btn flex items-center justify-between p-5 border-l-4 border-transparent hover:bg-slate-50 transition-colors text-slate-600 w-full text-left">
+              <div class="flex items-center">
+                <span class="material-symbols-outlined mr-3">neurology</span>
+                <span>Neurosurgery</span>
+              </div>
+              <span class="material-symbols-outlined text-xs">arrow_forward_ios</span>
+            </button>
+            
+          </div>
+        </div>
+        
+        <!-- Middle Panel: Dynamic Feature Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden h-full flex flex-col">
+            <div class="relative h-64 overflow-hidden">
+              <img id="specialty-img" alt="Cardiac Sciences" class="w-full h-full object-cover transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4sKuGoB6IS7f_uP3UUNVN3NRGm_buaoun1KQma45oP8zbR4DmpnM1FOcWTbGsodrqdzz6OmVo-WUOLFZ1mMTx-HeeOlCkaoWYo0rKsKdhzdZfZXfLCt-CAa9Dqv1YDpHVhYVdYzEdrH5HeEcj5sltCT2gFOPanRlZfsyY0fYuiYhomM6ZS2zN7MDNxG0bEEEZGMcI_JvDQrHl0fNJEQ5O08dsL1FohwTDdRY1_i37xfRyxPMFX10jX5PiyOgx7k-DPw"/>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent flex items-end p-6">
+                <h3 id="specialty-title" class="text-2xl font-bold text-white tracking-wide">Cardiac Sciences</h3>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <p id="specialty-desc" class="text-slate-600 text-sm leading-relaxed mb-6">
+                Diagnosis and treatment of heart-related conditions including coronary artery disease, arrhythmias, heart failure, and hypertension. Focuses on preventive care, advanced diagnostics, and minimally invasive interventions.
+              </p>
+              <div>
+                <h4 class="text-xs font-bold text-hospital-primary mb-3 uppercase tracking-wider">Highlight Procedure</h4>
+                <div class="bg-slate-50 rounded-xl p-4 flex items-center justify-between border border-slate-100 mb-4">
+                  <span id="procedure-highlight-text" class="text-xs font-bold text-slate-700">Coronary Angioplasty (PTCA) and Rotablation</span>
+                  <div class="flex space-x-1">
+                    <button onclick="shiftProcedure('prev')" class="text-slate-400 hover:text-hospital-primary hover:bg-slate-200 w-6 h-6 rounded flex items-center justify-center transition-colors">
+                      <span class="material-symbols-outlined text-xs">chevron_left</span>
+                    </button>
+                    <button onclick="shiftProcedure('next')" class="text-slate-400 hover:text-hospital-primary hover:bg-slate-200 w-6 h-6 rounded flex items-center justify-center transition-colors">
+                      <span class="material-symbols-outlined text-xs">chevron_right</span>
+                    </button>
+                  </div>
+                </div>
+                <!-- Meet Experts Button directly below highlight procedure box -->
+                <button id="meet-experts-highlight-btn" onclick="openDoctorProfilePage()" class="w-full bg-[#0082a5] hover:bg-[#006e8c] text-white font-bold py-3.5 px-6 rounded-full shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5 text-xs">
+                  Meet Our General & Laparoscopic Experts <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Panel: Full Procedure List -->
+        <div class="lg:col-span-3 bg-hospital-primary rounded-2xl shadow-xl overflow-hidden flex flex-col justify-between text-white">
+          <div class="p-8">
+            <h4 class="text-sm font-bold uppercase tracking-wider mb-6 text-hospital-accent border-b border-white/10 pb-4">Key Procedures</h4>
+            <ul class="space-y-3" id="procedures-list-container">
+              <!-- Dynamically populated -->
+              <li class="flex items-center text-xs font-medium text-white/90"><span class="w-1.5 h-1.5 bg-hospital-teal rounded-full mr-2"></span> Coronary Angioplasty - PTCA</li>
+              <li class="flex items-center text-xs font-medium text-white/90"><span class="w-1.5 h-1.5 bg-hospital-teal rounded-full mr-2"></span> IntraVascular Ultrasound (IVUS)</li>
+              <li class="flex items-center text-xs font-medium text-white/90"><span class="w-1.5 h-1.5 bg-hospital-teal rounded-full mr-2"></span> Catheter Ablation</li>
+              <li class="flex items-center text-xs font-medium text-white/90"><span class="w-1.5 h-1.5 bg-hospital-teal rounded-full mr-2"></span> Fractional Flow Reserve (FFR)</li>
+              <li class="flex items-center text-xs font-medium text-white/90"><span class="w-1.5 h-1.5 bg-hospital-teal rounded-full mr-2"></span> Rotablation</li>
+            </ul>
+          </div>
+          <div class="p-6 bg-slate-950/20 border-t border-white/10 text-center">
+            <button onclick="openSpecialtyBooking()" class="text-hospital-accent font-bold text-xs flex items-center justify-center w-full hover:underline gap-1">
+              Consult a Specialist <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= WHY CHOOSE US SECTION ================= -->
+  <section id="why-choose" class="bg-hospital-surface py-20 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl font-light text-slate-600 mb-16 leading-tight">
+        Why Choose Har Sahay <br/><span class="font-extrabold italic text-slate-800">Hospital, Jaipur?</span>
+      </h2>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Column Card 1 -->
+        <div class="border border-slate-200/80 rounded-3xl bg-slate-50/40 p-8 shadow-sm hover:shadow-md transition-shadow">
+          <ul class="space-y-8 text-xs md:text-sm text-slate-500 leading-relaxed list-disc pl-4">
+            <li class="pl-2">
+              <strong class="text-slate-700">Clinical Expertise & Multispecialty Care:</strong> Experienced clinicians and integrated teams provide specialised medical care across all major healthcare disciplines.
+            </li>
+            <li class="pl-2">
+              <strong class="text-slate-700">Advanced Medical Infrastructure:</strong> Our facility boasts premier medical infrastructure, utilising advanced technology to facilitate high-precision diagnostics and complex treatments.
+            </li>
+            <li class="pl-2">
+              <strong class="text-slate-700">24x7 Emergency & Critical Care:</strong> Emergency, trauma, and intensive care services operate 24 hours daily, complemented by a round-the-clock ambulance service for urgent care.
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Column Card 2 -->
+        <div class="border border-slate-200/80 rounded-3xl bg-slate-50/40 p-8 shadow-sm hover:shadow-md transition-shadow">
+          <ul class="space-y-8 text-xs md:text-sm text-slate-500 leading-relaxed list-disc pl-4">
+            <li class="pl-2">
+              <strong class="text-slate-700">High Standards of Patient Safety:</strong> Our commitment to patient well-being is reflected in our strict adherence to globally recognised clinical safety and quality standards.
+            </li>
+            <li class="pl-2">
+              <strong class="text-slate-700">Seamless Admission & Discharge:</strong> Optimised administrative procedures ensure rapid processing, minimal wait times, and a smooth transition for every patient.
+            </li>
+            <li class="pl-2">
+              <strong class="text-slate-700">Integrated Diagnostic Services:</strong> On-site laboratories and radiology departments deliver immediate results, ensuring clinical teams receive full diagnostic integration.
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Column Card 3 -->
+        <div class="border border-slate-200/80 rounded-3xl bg-slate-50/40 p-8 shadow-sm hover:shadow-md transition-shadow">
+          <ul class="space-y-8 text-xs md:text-sm text-slate-500 leading-relaxed list-disc pl-4">
+            <li class="pl-2">
+              <strong class="text-slate-700">Patient Comfort & Support Services:</strong> Our patient support procedures include the provision of comfortable facilities and amenities to assist with the recovery process.
+            </li>
+            <li class="pl-2">
+              <strong class="text-slate-700">Patient Care & Recovery Desk:</strong> Standardized procedures for patient care include full treatment coordination and assistance with all aspects of their recovery journey.
+            </li>
+            <li class="pl-2">
+              <strong class="text-slate-700">Prime Location & Accessibility:</strong> The hospital is situated near Kanakpura Bus Stand, Jaipur, providing direct connectivity to all major residential and commercial areas.
+            </li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FACILITIES SECTION ================= -->
+  <section id="facilities" class="bg-hospital-bglight py-20 md:py-28 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-4xl md:text-5xl font-light text-slate-600 mb-16 leading-tight">
+        Patient Facilities & <span class="font-bold italic text-hospital-primary">Infrastructure</span>
+      </h2>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Facility Card 1 -->
+        <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500">
+          <img alt="IP / OP Facilities" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="facility_ip_op.jpg"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col justify-end p-6">
+            <span class="text-white font-bold text-lg">IP / OP Facilities</span>
+            <p class="text-xs text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mt-1">Comfortable private rooms & modern diagnostic suites</p>
+          </div>
+        </div>
+        
+        <!-- Facility Card 2 -->
+        <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500">
+          <img alt="Superior Patient Care" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="facility_patient_care.jpg"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col justify-end p-6">
+            <span class="text-white font-bold text-lg">Superior Patient Care</span>
+            <p class="text-xs text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mt-1">Attentive nursing staff and dedicated physical therapists</p>
+          </div>
+        </div>
+        
+        <!-- Facility Card 3 -->
+        <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500">
+          <img alt="Bed Facility" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="facility_beds.jpg"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col justify-end p-6">
+            <span class="text-white font-bold text-lg">Bed Facility</span>
+            <p class="text-xs text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mt-1">Multi-adjustable ICU and ward bed settings</p>
+          </div>
+        </div>
+        
+        <!-- Facility Card 4 -->
+        <div class="relative h-64 rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500">
+          <img alt="Renowned Centres Of Excellence" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="facility_centres.jpg"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col justify-end p-6">
+            <span class="text-white font-bold text-lg">Centres Of Excellence</span>
+            <p class="text-xs text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mt-1">Accredited institutes for heart, nerve, and renal care</p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= PROHEALTH SECTION ================= -->
+  <section id="prohealth" class="bg-[#eef2f6] py-16 border-t border-slate-100 relative overflow-hidden">
+    <!-- Abstract wavy backdrop lines -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none select-none flex items-center justify-center">
+      <svg class="w-full h-full text-[#005f73]" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-100,300 C300,100 500,500 900,200 C1200,50 1300,450 1600,300" stroke="currentColor" stroke-width="4"/>
+        <path d="M-100,350 C300,150 500,550 900,250 C1200,100 1300,500 1600,350" stroke="currentColor" stroke-width="2"/>
+        <path d="M-100,400 C300,200 500,600 900,300 C1200,150 1300,550 1600,400" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
+        
+        <!-- Left Column: Branding, Headings & Action -->
+        <div class="lg:col-span-4 space-y-6">
+          <!-- ProHealth Logo Brand -->
+          <div class="flex items-center gap-2">
+            <div class="flex flex-col">
+              <span class="text-2xl font-black text-emerald-600 tracking-tight leading-none">PRO HEALTH</span>
+              <span class="text-[9px] font-bold text-hospital-teal tracking-[0.25em] mt-0.5 uppercase">by Har Sahay</span>
+            </div>
+          </div>
+          
+          <div class="space-y-4">
+            <h2 class="text-4xl md:text-5xl font-light text-slate-800 leading-tight">
+              Get Proactive -<br/>
+              <span class="font-black italic text-slate-900">Be ProHealth !</span>
+            </h2>
+            <p class="text-lg font-bold text-slate-700">Build your ProHealth plan now</p>
+            <p class="text-slate-600 text-sm leading-relaxed max-w-sm">
+              The ProHealth Program provides a personalized health plan with risk analysis, tailored packages, advanced diagnostics, and expert guidance to improve your well-being.
+            </p>
+          </div>
+          
+          <button onclick="openBookingModal('ProHealth Comprehensive Plan')" class="inline-flex items-center bg-[#f5b82e] hover:bg-[#e0a41d] text-slate-800 font-bold px-8 py-3.5 rounded-full shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl">
+            Book ProHealth <span class="material-symbols-outlined text-sm ml-2">arrow_outward</span>
+          </button>
+        </div>
+        
+        <!-- Center Column: Yoga Pose Cutout (Blends with background using multiply mix-blend-mode) -->
+        <div class="lg:col-span-4 flex justify-center items-center min-h-[480px]">
+          <img src="prohealth_yoga_transparent_v2.png" alt="Yoga Pose Model" class="max-h-[500px] w-auto object-contain hover:scale-105 transition-transform duration-700" />
+        </div>
+        
+        <!-- Right Column: Package Pricing Card -->
+        <div class="lg:col-span-4 w-full">
+          <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100 hover:shadow-2xl transition-all duration-300">
+            <!-- Header Block -->
+            <div class="bg-[#005f73] p-6 text-white rounded-t-2xl flex justify-between items-start min-h-[110px]">
+              <div>
+                <span class="text-[9px] uppercase font-bold text-slate-300 tracking-wider">Har Sahay ProHealth</span>
+                <h3 id="prohealth-title" class="text-base font-bold leading-tight mt-1 text-white">ProHealth Comprehensive Well Women Program</h3>
+              </div>
+              <div class="text-right flex-shrink-0 ml-2">
+                <span id="prohealth-price" class="text-xl font-black text-[#f5b82e] whitespace-nowrap">₹ 14,900/-</span>
+              </div>
+            </div>
+            
+            <!-- Body Block -->
+            <div class="p-6 bg-white border-x border-slate-100 min-h-[290px] flex flex-col justify-between">
+              <div>
+                <h4 id="prohealth-category" class="text-xs font-bold text-[#005f73] mb-2 uppercase tracking-wider">Full Body</h4>
+                <p id="prohealth-desc" class="text-[11px] text-slate-500 leading-relaxed mb-4">
+                  Your ProHealth digital report is simple, clear, and easy to understand. It brings together test results, AI-powered risk assessment, and customized insights.
+                </p>
+                <p id="prohealth-details" class="text-[11px] text-slate-600 leading-relaxed mb-6 font-medium">
+                  With ProHealth, care doesn't stop after your health check. Even after your healthcheck, your dedicated health mentor will guide you on diet, exercise. <span class="text-[#005f73] font-bold hover:underline cursor-pointer">View More</span>
+                </p>
+              </div>
+              
+              <!-- Specs Grid -->
+              <div class="grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 text-[10px]">
+                <div>
+                  <p class="text-slate-400 font-bold uppercase tracking-wider mb-0.5">Age Range</p>
+                  <p id="prohealth-age" class="font-bold text-slate-700">20+</p>
+                </div>
+                <div>
+                  <p class="text-slate-400 font-bold uppercase tracking-wider mb-0.5">Gender</p>
+                  <p id="prohealth-gender" class="font-bold text-slate-700">Female</p>
+                </div>
+                <div>
+                  <p class="text-slate-400 font-bold uppercase tracking-wider mb-0.5">Location</p>
+                  <p id="prohealth-location" class="font-bold text-slate-700 leading-tight">Jaipur Unit</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Footer Buttons -->
+            <div class="flex rounded-b-2xl overflow-hidden border-x border-b border-slate-100 text-xs">
+              <button id="prohealth-book-btn" onclick="openBookingModal('ProHealth Comprehensive Well Women Program')" class="flex-1 bg-[#f5b82e] hover:bg-[#e0a41d] text-slate-800 font-bold py-4 text-center transition-all flex items-center justify-center gap-1.5">
+                Book Package <span class="material-symbols-outlined text-sm">arrow_outward</span>
+              </button>
+              <a href="tel:+91-7427855417" class="flex-1 bg-white hover:bg-slate-50 text-[#005f73] font-bold py-4 text-center border-l border-slate-100 transition-all flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">call</span> Call To Book
+              </a>
+            </div>
+          </div>
+          
+          <!-- Slider Carousel Dots indicator -->
+          <div class="flex justify-center items-center gap-2.5 mt-4 select-none">
+            <span onclick="switchProHealthPackage(0)" class="prohealth-dot w-2.5 h-2.5 rounded-full bg-[#005f73] transition-all cursor-pointer"></span>
+            <span onclick="switchProHealthPackage(1)" class="prohealth-dot w-2 h-2 rounded-full bg-slate-300 transition-all cursor-pointer hover:bg-slate-400"></span>
+            <span onclick="switchProHealthPackage(2)" class="prohealth-dot w-2 h-2 rounded-full bg-slate-300 transition-all cursor-pointer hover:bg-slate-400"></span>
+            <span onclick="switchProHealthPackage(3)" class="prohealth-dot w-2 h-2 rounded-full bg-slate-300 transition-all cursor-pointer hover:bg-slate-400"></span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PATIENT CARE & TESTIMONIALS SECTION ================= -->
+  <section id="patient-care" class="bg-hospital-bglight py-20 md:py-28 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Left Column: Content -->
+        <div class="lg:col-span-6 space-y-8">
+          <div>
+            <h2 class="text-4xl md:text-5xl font-light text-slate-600 mb-4 leading-tight">
+              Patient <br/><span class="font-bold italic text-slate-800">Care & Recovery</span>
+            </h2>
+            <p class="text-slate-500 text-base md:text-lg leading-relaxed">
+              Hear inspiring stories from patients who have successfully recovered at Har Sahay Hospital. Our priority is your health, comfort, and a smooth journey to full recovery.
+            </p>
+          </div>
+          
+          <!-- Features List -->
+          <div class="space-y-4">
+            <div class="flex items-center p-3 bg-white rounded-xl shadow-sm border border-slate-50 group hover:border-hospital-teal transition-all">
+              <div class="w-10 h-10 rounded-lg bg-hospital-dim/40 flex items-center justify-center text-hospital-primary mr-4 group-hover:bg-hospital-primary group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-lg">sentiment_very_satisfied</span>
+              </div>
+              <span class="text-sm font-bold text-slate-700">98% Patient Satisfaction & Recovery Rate</span>
+            </div>
+            
+            <div class="flex items-center p-3 bg-white rounded-xl shadow-sm border border-slate-50 group hover:border-hospital-teal transition-all">
+              <div class="w-10 h-10 rounded-lg bg-hospital-dim/40 flex items-center justify-center text-hospital-primary mr-4 group-hover:bg-hospital-primary group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-lg">home_health</span>
+              </div>
+              <span class="text-sm font-bold text-slate-700">Comprehensive post-treatment care and follow-ups</span>
+            </div>
+            
+            <div class="flex items-center p-3 bg-white rounded-xl shadow-sm border border-slate-50 group hover:border-hospital-teal transition-all">
+              <div class="w-10 h-10 rounded-lg bg-hospital-dim/40 flex items-center justify-center text-hospital-primary mr-4 group-hover:bg-hospital-primary group-hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-lg">groups</span>
+              </div>
+              <span class="text-sm font-bold text-slate-700">Compassionate support from dedicated nurses and rehab specialists</span>
+            </div>
+          </div>
+          
+          <!-- CTA buttons -->
+          <div class="flex flex-wrap gap-4 pt-2">
+            <button onclick="openBookingModal('Share Recovery Story')" class="bg-hospital-teal hover:bg-opacity-95 text-white px-8 py-4 rounded-xl font-bold shadow-lg transition-all flex items-center gap-1">
+              Share Your Story <span class="material-symbols-outlined text-sm">rate_review</span>
+            </button>
+            <a class="border-2 border-hospital-teal text-hospital-teal hover:bg-white px-8 py-4 rounded-xl font-bold transition-all flex items-center gap-1" href="tel:+91-7427855417">
+              <span class="material-symbols-outlined text-sm">call</span> Call Support Desk
+            </a>
+          </div>
+        </div>
+        
+        <!-- Right Column: Interactive 3D Perspective Reviews Carousel -->
+        <div class="lg:col-span-6 relative carousel-perspective hidden md:block">
+          <div class="relative flex items-center justify-center h-[460px]">
+            
+            <!-- Slide 0 -->
+            <div id="review-card-0" class="absolute w-72 h-[380px] bg-white rounded-2xl shadow-xl overflow-hidden carousel-card z-30 transform scale-100">
+              <img class="w-full h-1/2 object-cover" src="facility_patient_care.jpg"/>
+              <div class="p-6">
+                <h4 class="font-bold text-slate-800 text-sm">Rajesh Sharma (Jaipur)</h4>
+                <p class="text-xs text-hospital-teal font-semibold mt-1">Joint Replacement Recovery</p>
+                <p class="text-[11px] text-slate-500 leading-relaxed mt-2">
+                  "After my knee replacement surgery at Har Sahay Hospital under Dr. Ajeet Bagra, I am back to walking pain-free. The care and post-surgery rehabilitation support were exceptional."
+                </p>
+              </div>
+            </div>
+            
+            <!-- Slide 1 -->
+            <div id="review-card-1" class="absolute w-72 h-[380px] bg-white rounded-2xl shadow-xl overflow-hidden carousel-card z-20 transform translate-x-28 scale-90 rotate-[6deg] opacity-70">
+              <img class="w-full h-1/2 object-cover" src="specialty_laparoscopic.jpg"/>
+              <div class="p-6">
+                <h4 class="font-bold text-slate-800 text-sm">Sangeeta Verma (Jaipur)</h4>
+                <p class="text-xs text-hospital-teal font-semibold mt-1">ENT / Sinus Surgery</p>
+                <p class="text-[11px] text-slate-500 leading-relaxed mt-2">
+                  "Dr. Mandhata Sharma performed my sinus surgery. The recovery was very fast, and the nursing staff took wonderful care of me during my stay. Highly recommended!"
+                </p>
+              </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div id="review-card-2" class="absolute w-72 h-[380px] bg-white rounded-2xl shadow-xl overflow-hidden carousel-card z-10 transform -translate-x-28 scale-90 rotate-[-6deg] opacity-70">
+              <img class="w-full h-1/2 object-cover" src="facility_beds.jpg"/>
+              <div class="p-6">
+                <h4 class="font-bold text-slate-800 text-sm">Aarav Goel (Jaipur)</h4>
+                <p class="text-xs text-hospital-teal font-semibold mt-1">Pediatric Care</p>
+                <p class="text-[11px] text-slate-500 leading-relaxed mt-2">
+                  "Our child was admitted with high fever. Dr. Pramod was extremely patient, diagnosed him quickly, and kept us reassured throughout the recovery. Very grateful!"
+                </p>
+              </div>
+            </div>
+            
+            <!-- Navigation controls -->
+            <button onclick="rotateReviews('left')" class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-hospital-primary z-40 shadow-lg hover:bg-slate-50 hover:scale-105 transition-all">
+              <span class="material-symbols-outlined text-lg">chevron_left</span>
+            </button>
+            <button onclick="rotateReviews('right')" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-hospital-primary z-40 shadow-lg hover:bg-slate-50 hover:scale-105 transition-all">
+              <span class="material-symbols-outlined text-lg">chevron_right</span>
+            </button>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= FAQ SECTION ================= -->
+  <section id="faq" class="bg-[#f8f9fa] py-20 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Top Row Header -->
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-16 border-b border-slate-200 pb-8">
+        <h2 class="text-4xl md:text-5xl font-light text-slate-800 leading-tight">
+          Frequently Asked <br/><span class="font-black italic text-slate-900">Questions</span>
+        </h2>
+        <p class="text-slate-500 text-sm md:text-base max-w-xl leading-relaxed">
+          Find answers to common questions about our services, treatments, appointments, and patient care options to help you make informed health decisions.
+        </p>
+      </div>
+
+      <!-- Two-Column Accordion Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8">
+        
+        <!-- Left Column (Items 1 to 4) -->
+        <div class="space-y-8">
+          <!-- Accordion 1 (Active/Open by default) -->
+          <div class="faq-item active border-b border-slate-200 pb-6 cursor-pointer group" onclick="toggleFaq(this)">
+            <div class="w-16 border-t-2 border-[#005f73] transition-colors mb-4"></div>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="faq-badge flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white bg-[#005f73] transition-all">
+                  1
+                </div>
+                <h4 class="faq-question text-sm md:text-base font-bold text-slate-800 transition-colors">
+                  How can I book an appointment at Har Sahay Hospital?
+                </h4>
+              </div>
+              <span class="faq-arrow material-symbols-outlined text-lg text-[#005f73] transition-all rotate-[-90deg]">arrow_upward</span>
+            </div>
+            <div class="faq-answer overflow-hidden transition-all duration-300 ease-in-out">
+              <p class="text-xs text-slate-500 leading-relaxed pt-4 pl-12">
+                You can book an appointment online through the Har Sahay Hospital website or by calling the hospital's appointment helpline at +91-7427855417. Walk-in appointments may also be available.
+              </p>
+            </div>
+          </div>
+          
+          <!-- Accordion 2 -->
+          <div class="faq-item border-b border-slate-200 pb-6 cursor-pointer group" onclick="toggleFaq(this)">
+            <div class="w-16 border-t-2 border-[#005f73]/20 group-hover:border-[#005f73] transition-colors mb-4"></div>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="faq-badge flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-500 bg-white transition-all">
+                  2
+                </div>
+                <h4 class="faq-question text-sm md:text-base font-medium text-slate-600 group-hover:text-slate-800 transition-colors">
+                  Can I seek an appointment with a specialist even if I don't have a referral?
+                </h4>
+              </div>
+              <span class="faq-arrow material-symbols-outlined text-lg text-slate-400 group-hover:text-[#005f73] transition-all">arrow_outward</span>
+            </div>
+            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+              <p class="text-xs text-slate-500 leading-relaxed pt-4 pl-12">
+                Yes, referrals are not mandatory. You can directly consult any specialist doctor at Har Sahay Hospital by booking a slot through our website or clinical registration desk.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accordion 3 -->
+          <div class="faq-item border-b border-slate-200 pb-6 cursor-pointer group" onclick="toggleFaq(this)">
+            <div class="w-16 border-t-2 border-[#005f73]/20 group-hover:border-[#005f73] transition-colors mb-4"></div>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="faq-badge flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-500 bg-white transition-all">
+                  3
+                </div>
+                <h4 class="faq-question text-sm md:text-base font-medium text-slate-600 group-hover:text-slate-800 transition-colors">
+                  What type of information do I need to provide before booking?
+                </h4>
+              </div>
+              <span class="faq-arrow material-symbols-outlined text-lg text-slate-400 group-hover:text-[#005f73] transition-all">arrow_outward</span>
+            </div>
+            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+              <p class="text-xs text-slate-500 leading-relaxed pt-4 pl-12">
+                You will need to provide basic details like patient name, age, contact details, preferred department or doctor, and a brief description of the medical condition.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accordion 4 -->
+          <div class="faq-item border-b border-slate-200 pb-6 cursor-pointer group" onclick="toggleFaq(this)">
+            <div class="w-16 border-t-2 border-[#005f73]/20 group-hover:border-[#005f73] transition-colors mb-4"></div>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="faq-badge flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-500 bg-white transition-all">
+                  4
+                </div>
+                <h4 class="faq-question text-sm md:text-base font-medium text-slate-600 group-hover:text-slate-800 transition-colors">
+                  Will I be informed about the cost of treatment and duration of stay?
+                </h4>
+              </div>
+              <span class="faq-arrow material-symbols-outlined text-lg text-slate-400 group-hover:text-[#005f73] transition-all">arrow_outward</span>
+            </div>
+            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+              <p class="text-xs text-slate-500 leading-relaxed pt-4 pl-12">
+                Yes, our billing coordinators provide a detailed estimated tariff sheet outlining treatment fees, bed charges, and procedural estimates during admission registration.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (Items 5 to 7) -->
+        <div class="space-y-8">
+          <!-- Accordion 5 -->
+          <div class="faq-item border-b border-slate-200 pb-6 cursor-pointer group" onclick="toggleFaq(this)">
+            <div class="w-16 border-t-2 border-[#005f73]/20 group-hover:border-[#005f73] transition-colors mb-4"></div>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="faq-badge flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-500 bg-white transition-all">
+                  5
+                </div>
+                <h4 class="faq-question text-sm md:text-base font-medium text-slate-600 group-hover:text-slate-800 transition-colors">
+                  What documents should I carry for my hospital visit or admission?
+                </h4>
+              </div>
+              <span class="faq-arrow material-symbols-outlined text-lg text-slate-400 group-hover:text-[#005f73] transition-all">arrow_outward</span>
+            </div>
+            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+              <p class="text-xs text-slate-500 leading-relaxed pt-4 pl-12">
+                Please bring your government-issued photo ID cards, previous medical reports, prescriptions, and health insurance details or TPA cards for cashless billing processing.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accordion 6 -->
+          <div class="faq-item border-b border-slate-200 pb-6 cursor-pointer group" onclick="toggleFaq(this)">
+            <div class="w-16 border-t-2 border-[#005f73]/20 group-hover:border-[#005f73] transition-colors mb-4"></div>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="faq-badge flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-500 bg-white transition-all">
+                  6
+                </div>
+                <h4 class="faq-question text-sm md:text-base font-medium text-slate-600 group-hover:text-slate-800 transition-colors">
+                  What are the visiting hours and policies for patient's families?
+                </h4>
+              </div>
+              <span class="faq-arrow material-symbols-outlined text-lg text-slate-400 group-hover:text-[#005f73] transition-all">arrow_outward</span>
+            </div>
+            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+              <p class="text-xs text-slate-500 leading-relaxed pt-4 pl-12">
+                Standard ward visiting hours are 4:00 PM to 7:00 PM daily. One 24/7 attendant pass is issued per patient at admission to maintain clinical sanity.
+              </p>
+            </div>
+          </div>
+
+          <!-- Accordion 7 -->
+          <div class="faq-item border-b border-slate-200 pb-6 cursor-pointer group" onclick="toggleFaq(this)">
+            <div class="w-16 border-t-2 border-[#005f73]/20 group-hover:border-[#005f73] transition-colors mb-4"></div>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="faq-badge flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-500 bg-white transition-all">
+                  7
+                </div>
+                <h4 class="faq-question text-sm md:text-base font-medium text-slate-600 group-hover:text-slate-800 transition-colors">
+                  Are there preventative health check packages available?
+                </h4>
+              </div>
+              <span class="faq-arrow material-symbols-outlined text-lg text-slate-400 group-hover:text-[#005f73] transition-all">arrow_outward</span>
+            </div>
+            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+              <p class="text-xs text-slate-500 leading-relaxed pt-4 pl-12">
+                Yes, we offer multiple Har Sahay ProHealth preventative diagnostic packages starting from ₹ 14,900/- covering extensive clinical tests and health profiling.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CALLBACK BANNER SECTION ================= -->
+  <section id="callback-section" class="bg-hospital-bglight py-12 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="relative rounded-3xl overflow-hidden h-[340px] shadow-xl bg-slate-100">
+        
+        <!-- Right Column / Background: Doctor photo on right (Zoomed & positioned perfectly) -->
+        <div class="absolute inset-0 w-full h-full select-none">
+          <img alt="Medical Professional" class="w-full h-full object-cover object-[82%_35%] md:object-[right_35%]" src="callback_doctor.jpg"/>
+        </div>
+        
+        <!-- Double-layered curved deep teal wave shapes from screenshot -->
+        <!-- Layer 1: Darker teal backdrop swoosh -->
+        <div class="absolute inset-y-0 left-0 w-full md:w-[47%] bg-[#004e5d] z-10 rounded-r-[80px] md:rounded-r-[150px] transform translate-x-3 opacity-50"></div>
+        
+        <!-- Layer 2: Main overlay swoosh container (Slightly narrower width to give doctor face space) -->
+        <div class="absolute inset-y-0 left-0 w-full md:w-[44%] bg-gradient-to-r from-[#005f73] to-[#0a4f5c] z-20 flex flex-col justify-center p-6 md:p-8 rounded-r-[80px] md:rounded-r-[150px] shadow-2xl">
+          
+          <!-- Faint grid background detail -->
+          <div class="absolute inset-0 opacity-10 pointer-events-none rounded-r-[80px] md:rounded-r-[150px] overflow-hidden">
+            <svg class="w-full h-full text-white" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M-50,150 C150,50 250,250 450,150" stroke="currentColor" stroke-width="2"/>
+              <path d="M-50,200 C150,100 250,300 450,200" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+
+          <div class="relative z-10 text-white">
+            <h2 class="text-2xl md:text-3xl font-black italic text-white tracking-tight mb-5 leading-none">Request A Callback</h2>
+            
+            <form id="callback-form" class="space-y-4 max-w-xs md:max-w-sm" onsubmit="handleCallbackSubmit(event)">
+              <!-- Integrated Border-card Input Fields -->
+              <div class="border border-white/20 rounded-2xl overflow-hidden bg-white/5 backdrop-blur-sm">
+                <!-- Name Field -->
+                <div class="p-3 border-b border-white/10 flex items-center">
+                  <label class="text-xs font-bold text-white mr-2 whitespace-nowrap">Name:</label>
+                  <input required id="callback-name" class="w-full bg-transparent border-none p-0 text-white placeholder-white/30 focus:ring-0 text-xs outline-none" placeholder="Enter your name" type="text"/>
+                </div>
+                <!-- Mobile Field -->
+                <div class="p-3 flex items-center justify-between">
+                  <div class="flex items-center flex-1">
+                    <label class="text-xs font-bold text-white mr-2 whitespace-nowrap">Mobile Number:</label>
+                    <input required id="callback-phone" class="w-full bg-transparent border-none p-0 text-white placeholder-white/30 focus:ring-0 text-xs outline-none" placeholder="Enter your mobile number" type="tel" pattern="[0-9]{10}"/>
+                  </div>
+                  <button type="button" id="otp-btn" onclick="sendOTP()" class="text-[10px] font-bold text-white hover:underline whitespace-nowrap ml-2">
+                    Send OTP
+                  </button>
+                </div>
+              </div>
+              
+              <!-- OTP verification field -->
+              <div id="otp-input-area" class="border border-white/20 rounded-xl p-3 bg-white/5 backdrop-blur-sm hidden flex items-center">
+                <label class="text-xs font-bold text-white mr-2 whitespace-nowrap">Enter OTP:</label>
+                <input id="callback-otp" class="w-full bg-transparent border-none p-0 text-white placeholder-white/30 focus:ring-0 text-xs outline-none font-mono tracking-widest" placeholder="----" type="text" maxlength="4"/>
+              </div>
+              
+              <!-- Submit Button -->
+              <button class="w-full bg-white text-[#005f73] py-3 rounded-full font-bold flex items-center justify-center hover:bg-slate-50 active:scale-[0.99] transition-all shadow-lg text-xs mt-4" type="submit">
+                Submit <span class="material-symbols-outlined ml-2 text-sm">arrow_outward</span>
+              </button>
+            </form>
+            
+            <!-- Success state -->
+            <div id="callback-success" class="hidden space-y-3">
+              <span class="material-symbols-outlined text-white text-4xl">check_box</span>
+              <h3 class="text-lg font-bold">Callback Requested</h3>
+              <p class="text-xs text-slate-200">Our medical representative will call you back within 15 minutes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACCORDION LINKS SECTION ================= -->
+  <section class="bg-hospital-surface py-12 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 space-y-4">
+      
+      <!-- Accordion Section 1: Trusted Doctors -->
+      <div class="border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm">
+        <button onclick="toggleFooterLink(this)" class="w-full flex items-center justify-between p-5 text-left group">
+          <span class="text-base font-bold text-hospital-primary">Trusted Doctors</span>
+          <span class="material-symbols-outlined text-hospital-primary transition-transform duration-300">expand_more</span>
+        </button>
+        <div class="max-h-0 overflow-hidden transition-all duration-300 bg-slate-50 px-5">
+          <div class="py-4 text-xs text-slate-500 leading-relaxed">
+            Dr. Ajeet Bagra (Joint Replacement & Orthopedic Surgeon) · Dr. Mandhata Sharma (General & Laparoscopic Surgeon) · Dr. Pramod (Consultant Pediatrician) · Dr. Manish Bansal (Dental Surgeon) · Dr. Dharmendra (Consultant Physiotherapist).
+          </div>
+        </div>
+      </div>
+      
+      <!-- Accordion Section 2: Top Procedures -->
+      <div class="border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm">
+        <button onclick="toggleFooterLink(this)" class="w-full flex items-center justify-between p-5 text-left group">
+          <span class="text-base font-bold text-hospital-primary">Top Procedures</span>
+          <span class="material-symbols-outlined text-hospital-primary transition-transform duration-300">expand_more</span>
+        </button>
+        <div class="max-h-0 overflow-hidden transition-all duration-300 bg-slate-50 px-5">
+          <div class="py-4 text-xs text-slate-500 leading-relaxed">
+            Laparoscopic Cholecystectomy · Hernia Repair (TEP/TAPP) · Appendectomy · Total Knee Replacement · Total Hip Replacement · Arthroscopic ACL Reconstruction · Microvascular Hand Surgery · Carpal Tunnel Release · Cosmetic Rhinoplasty · Functional Endoscopic Sinus Surgery (FESS) · Spine Disc Surgery.
+          </div>
+        </div>
+      </div>
+      
+      <!-- Accordion Section 3: Our Hospitals -->
+      <div class="border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm">
+        <button onclick="toggleFooterLink(this)" class="w-full flex items-center justify-between p-5 text-left group">
+          <span class="text-base font-bold text-hospital-primary">Our Hospitals</span>
+          <span class="material-symbols-outlined text-hospital-primary transition-transform duration-300">expand_more</span>
+        </button>
+        <div class="max-h-0 overflow-hidden transition-all duration-300 bg-slate-50 px-5">
+          <div class="py-4 text-xs text-slate-500 leading-relaxed">
+            Har Sahay Hospital (Near Kanakpura Bus Stand, Kanakpura, Jaipur, Rajasthan - 302012) · Dedicated Multi-speciality Surgical Care Unit · Partner Diagnostic and Laboratory services.
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+
+  <!-- ================= FOOTER SECTION ================= -->
+  <footer class="bg-white pt-16 pb-8 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4">
+      
+      <!-- Top Helpline Banner -->
+      <div id="emergency-bar" class="flex flex-wrap gap-4 mb-16">
+        <div class="flex-1 min-w-[240px] bg-red-50 p-6 rounded-2xl flex items-center justify-between border border-red-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-500">Emergency Hotlines</span>
+            <p class="text-2xl font-black text-red-600 mt-1">1066</p>
+          </div>
+          <span class="material-symbols-outlined text-red-600 text-3xl animate-pulse">emergency</span>
+        </div>
+        
+        <div class="flex-1 min-w-[240px] bg-blue-50 p-6 rounded-2xl flex items-center justify-between border border-blue-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-500">International Hotline</span>
+            <p class="text-2xl font-black text-blue-600 mt-1">+91 22 43441066</p>
+          </div>
+          <span class="material-symbols-outlined text-blue-600 text-3xl">language</span>
+        </div>
+        
+        <div class="flex-1 min-w-[240px] bg-teal-50 p-6 rounded-2xl flex items-center justify-between border border-teal-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Health Help Line</span>
+            <p class="text-2xl font-black text-hospital-primary mt-1">1860-500-1066</p>
+          </div>
+          <span class="material-symbols-outlined text-hospital-primary text-3xl">phone_callback</span>
+        </div>
+      </div>
+      
+      <!-- Main Footer Columns -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-xs text-slate-500 mb-16">
+        
+        <!-- Discover -->
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-hospital-primary uppercase tracking-wider">Discover Har Sahay</h4>
+          <ul class="space-y-2">
+            <li><a class="hover:text-hospital-teal transition-colors" href="#">Overview</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#">Vision & Mission</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#">Leadership Team</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#">Awards & Accolades</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#">Clinical Milestones</a></li>
+          </ul>
+        </div>
+        
+        <!-- Specialities -->
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-hospital-primary uppercase tracking-wider">Top Medical Specialities</h4>
+          <ul class="space-y-2">
+            <li><a class="hover:text-hospital-teal transition-colors" href="#specialties" onclick="switchSpecialty('laparoscopic')">General & Laparoscopic Surgery</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#specialties" onclick="switchSpecialty('orthopedic')">Orthopedic</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#specialties" onclick="switchSpecialty('hand')">Hand Surgery</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#specialties" onclick="switchSpecialty('ent')">ENT & Rhinoplasty</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#specialties" onclick="switchSpecialty('neurosurgery')">Neurosurgery</a></li>
+          </ul>
+        </div>
+        
+        <!-- Patient Library -->
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-hospital-primary uppercase tracking-wider">Health Library</h4>
+          <ul class="space-y-2">
+            <li><a class="hover:text-hospital-teal transition-colors" href="#">Diseases and Conditions</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#">Symptoms Guide</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#">First-Aid Library</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#">Patient Safety Protocols</a></li>
+          </ul>
+        </div>
+        
+        <!-- Procedures -->
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-hospital-primary uppercase tracking-wider">Advanced Procedures</h4>
+          <ul class="space-y-2">
+            <li><a class="hover:text-hospital-teal transition-colors" href="#specialties" onclick="switchSpecialty('laparoscopic')">Laparoscopic Cholecystectomy</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#specialties" onclick="switchSpecialty('orthopedic')">Joint Replacement Surgery</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#specialties" onclick="switchSpecialty('hand')">Microvascular Hand Surgery</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#specialties" onclick="switchSpecialty('ent')">Cosmetic Rhinoplasty Nose Care</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#specialties" onclick="switchSpecialty('neurosurgery')">Brain Tumor Excision</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contact & Hours -->
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold text-hospital-primary uppercase tracking-wider">Quick Assistance</h4>
+          <ul class="space-y-2">
+            <li><a class="hover:text-hospital-teal transition-colors" href="#callback-section">Request Callback</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#location">Locate Facility</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="#faq">Frequently Asked Questions</a></li>
+            <li><a class="hover:text-hospital-teal transition-colors" href="tel:+91-7427855417">Immediate Call: +91-7427855417</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Brand & Accreditation Logos -->
+      <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-1.5">
+          <img src="har_sahay_logo_v3.png" alt="Har Sahay Hospital Logo" class="h-16 w-16 object-contain" />
+          <div class="flex flex-col">
+            <span class="text-base font-black text-hospital-primary tracking-tighter leading-none">HAR SAHAY</span>
+            <span class="text-[8px] font-bold text-hospital-teal tracking-[0.25em] mt-0.5 uppercase">Hospital</span>
+          </div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div class="flex space-x-2">
+            <!-- Facebook Link -->
+            <a href="https://www.facebook.com/harsahayhospital" target="_blank" class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center border border-slate-100 text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="Facebook">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+            </a>
+            <!-- Instagram Link -->
+            <a href="https://www.instagram.com/harsahayhospital" target="_blank" class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center border border-slate-100 text-slate-500 hover:text-pink-600 hover:bg-pink-50 transition-colors" title="Instagram">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <!-- YouTube Link -->
+            <a href="https://www.youtube.com/@harsahayhospital" target="_blank" class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center border border-slate-100 text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors" title="YouTube">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 00-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 002.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.002 3.002 0 002.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <!-- Twitter / X Link -->
+            <a href="https://twitter.com/harsahayhospital" target="_blank" class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center border border-slate-100 text-slate-500 hover:text-black hover:bg-slate-100 transition-colors" title="Twitter / X">
+              <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <p class="text-[10px] text-slate-400">
+          © 2026 Har Sahay Hospital. All Rights Reserved. Clinical Clarity & Compassion.
+        </p>
+      </div>
+      
+    </div>
+  </footer>
+
+
+  <!-- ================= FLOATING HELP & CHAT WIDGET ================= -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <!-- Chat Button (With 3D Medical Chatbot Avatar) -->
+    <button id="chat-widget-btn" onclick="toggleChatWindow()" class="w-16 h-16 bg-hospital-primary hover:bg-hospital-teal text-white rounded-full shadow-2xl flex items-center justify-center border-4 border-white transition-all transform hover:scale-110 active:scale-95 overflow-hidden">
+      <!-- 3D Medical Chatbot Avatar Image (retains class robot-svg for toggle script compatibility) -->
+      <img src="chatbot_avatar_v2.png" alt="Har Sahay Assist" class="h-13 w-13 object-contain robot-svg transition-all" />
+      <!-- Close Icon (Hidden by default) -->
+      <span class="close-icon material-symbols-outlined text-3xl hidden">close</span>
+    </button>
+    
+    <!-- Chat Window (Redesigned responsive chat window from uploaded layout) -->
+    <div id="chat-window" class="absolute bottom-24 right-0 w-[350px] md:w-[380px] h-[520px] bg-[#eef2f5] rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden hidden flex-col transition-all duration-300 transform translate-y-4 scale-95 opacity-0">
+      <!-- Window Header -->
+      <div class="bg-hospital-teal p-4 text-white flex items-center justify-between shadow-sm flex-shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full border border-white/20 relative bg-white flex items-center justify-center flex-shrink-0 shadow-md overflow-hidden">
+            <!-- 3D Medical Chatbot Avatar Image -->
+            <img src="chatbot_avatar_v2.png" alt="Har Sahay Assist Logo" class="h-11 w-11 object-contain" />
+            <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold leading-tight">Har Sahay Assist</h4>
+            <span class="text-[11px] text-white/80 font-medium">Online</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="clearChatMessages()" class="text-white/80 hover:text-white p-1" title="Clear chat / Reset">
+            <span class="material-symbols-outlined text-lg leading-none">chat</span>
+          </button>
+          <button onclick="toggleChatWindow()" class="text-white/80 hover:text-white p-1">
+            <span class="material-symbols-outlined text-lg leading-none">close</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Messages Panel -->
+      <div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-4 bg-[#eef2f5] text-xs flex flex-col justify-between" id="chat-messages-container">
+        <div class="space-y-4 flex flex-col" id="chat-messages">
+          <!-- Timestamp -->
+          <div class="text-center text-[10px] text-slate-400 font-bold uppercase tracking-wider my-2" id="chat-timestamp">
+            Today at 11:23 PM
+          </div>
+          
+          <!-- Welcome Message -->
+          <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-200/80 max-w-[85%] self-start text-slate-700 leading-relaxed font-medium">
+            Hi, I'm Har Sahay Assist, your personal support for all medical needs. How can I help you?
+          </div>
+        </div>
+        
+        <!-- Suggestion Chips -->
+        <div class="flex flex-col gap-2.5 items-end mt-4 w-full" id="chat-suggestion-chips">
+          <button onclick="handleQuickReply('I want to book appointment')" class="bg-white hover:bg-slate-50 text-hospital-teal font-semibold border border-hospital-teal/30 rounded-xl py-2.5 px-4 shadow-sm text-xs text-right max-w-[90%] transition-colors">
+            I want to book appointment
+          </button>
+          <button onclick="handleQuickReply('I want to book health check')" class="bg-white hover:bg-slate-50 text-hospital-teal font-semibold border border-hospital-teal/30 rounded-xl py-2.5 px-4 shadow-sm text-xs text-right max-w-[90%] transition-colors">
+            I want to book health check
+          </button>
+          <button onclick="handleQuickReply('Patient care services')" class="bg-white hover:bg-slate-50 text-hospital-teal font-semibold border border-hospital-teal/30 rounded-xl py-2.5 px-4 shadow-sm text-xs text-right max-w-[90%] transition-colors">
+            Patient care services
+          </button>
+          <button onclick="handleQuickReply('I have an emergency')" class="bg-white hover:bg-slate-50 text-hospital-teal font-semibold border border-hospital-teal/30 rounded-xl py-2.5 px-4 shadow-sm text-xs text-right max-w-[90%] transition-colors">
+            I have an emergency
+          </button>
+        </div>
+      </div>
+      
+      <!-- Message input footer (frosted card block - consolidated to lift tagline) -->
+      <div class="p-4 bg-[#eef2f5] pt-0 pb-2.5 flex flex-col items-center flex-shrink-0">
+        <div class="w-full bg-white border border-slate-200/60 rounded-2xl p-2.5 px-3.5 shadow-md relative flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <input id="chat-input" class="w-full bg-transparent border-none text-xs outline-none pr-8 placeholder-slate-400 text-slate-700 font-medium py-0.5" placeholder="Type a reply..." type="text" onkeydown="if(event.key === 'Enter') handleChatInputSubmit()"/>
+            <span class="w-2 h-2 bg-emerald-500 rounded-full flex-shrink-0 mr-1"></span>
+          </div>
+          <div class="flex items-center justify-between border-t border-slate-100 pt-1.5 text-slate-400 text-xs">
+            <button onclick="clearChatMessages()" class="hover:text-slate-600 font-bold text-base px-1 leading-none">+</button>
+            <button onclick="handleVoicePlaceholder()" class="hover:text-slate-600 flex items-center px-1">
+              <span class="material-symbols-outlined text-base leading-none">mic</span>
+            </button>
+          </div>
+        </div>
+        <!-- Powered by Vertex tagline (snug below card) -->
+        <div class="text-[10px] text-slate-400/80 font-normal mt-1.5 text-center select-none flex items-center justify-center gap-1">
+          <span>Powered by Vertex</span>
+          <span class="text-[10px] leading-none text-slate-400">ⓘ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= APPOINTMENT BOOKING MODAL ================= -->
+  <div id="booking-modal" class="fixed inset-0 bg-slate-900/60 z-50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col border border-slate-100">
+      
+      <!-- Header -->
+      <div class="bg-hospital-primary p-6 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">Book an Appointment</h3>
+          <p id="booking-dept-subtitle" class="text-xs text-slate-300">Department: Cardiology</p>
+        </div>
+        <button onclick="closeBookingModal()" class="text-slate-300 hover:text-white">
+          <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+      </div>
+      
+      <!-- Body / Form -->
+      <form id="booking-form" class="p-6 space-y-4" onsubmit="handleBookingSubmit(event)">
+        <!-- Patient Name -->
+        <div class="space-y-1">
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Patient Name:</label>
+          <input required id="booking-name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-hospital-primary focus:border-hospital-primary" placeholder="Enter full name" type="text"/>
+        </div>
+        
+        <!-- Phone number -->
+        <div class="space-y-1">
+          <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Mobile Number:</label>
+          <input required id="booking-phone" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-hospital-primary focus:border-hospital-primary" placeholder="Enter 10-digit number" type="tel" pattern="[0-9]{10}"/>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4">
+          <!-- Date -->
+          <div class="space-y-1">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Select Date:</label>
+            <input required id="booking-date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-1 focus:ring-hospital-primary" type="date"/>
+          </div>
+          <!-- Time -->
+          <div class="space-y-1">
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Select Slot:</label>
+            <select required id="booking-time" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-1 focus:ring-hospital-primary">
+              <option value="10:00 AM">10:00 AM - Morning</option>
+              <option value="11:30 AM">11:30 AM - Morning</option>
+              <option value="02:30 PM">02:30 PM - Afternoon</option>
+              <option value="04:00 PM">04:00 PM - Evening</option>
+            </select>
+          </div>
+        </div>
+        
+        <button class="w-full bg-hospital-accent text-hospital-primary py-4 rounded-xl font-bold flex items-center justify-center gap-1 hover:bg-opacity-95 transition-all shadow-md mt-6" type="submit">
+          Confirm Reservation <span class="material-symbols-outlined text-sm">event_available</span>
+        </button>
+      </form>
+      
+      <!-- Success Panel -->
+      <div id="booking-success" class="p-8 text-center hidden flex-col items-center justify-center space-y-6">
+        <span class="material-symbols-outlined text-emerald-500 text-6xl animate-bounce">check_circle</span>
+        <div>
+          <h3 class="text-xl font-bold text-slate-800">Reservation Completed!</h3>
+          <p class="text-xs text-slate-500 mt-2">A verification SMS has been dispatched with appointment confirmation details.</p>
+        </div>
+        
+        <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 w-full text-left text-xs space-y-1">
+          <p><span class="font-bold text-slate-500">Patient:</span> <span id="success-name" class="font-semibold text-slate-800">John Doe</span></p>
+          <p><span class="font-bold text-slate-500">Department:</span> <span id="success-dept" class="font-semibold text-slate-800">Cardiology</span></p>
+          <p><span class="font-bold text-slate-500">Schedule:</span> <span id="success-schedule" class="font-semibold text-slate-800">July 15, 2026 at 10:00 AM</span></p>
+          <p><span class="font-bold text-slate-500">Reservation ID:</span> <span id="success-id" class="font-mono font-bold text-hospital-teal">HSH-78645</span></p>
+        </div>
+        
+        <button onclick="closeBookingModal()" class="w-full bg-hospital-primary text-white py-3 rounded-xl font-bold hover:bg-opacity-95 transition-all">
+          Close Window
+        </button>
+      </div>
+      
+    </div>
+  </div>
+
+
+  <!-- ================= INTERACTIVE SCRIPT LOGIC ================= -->
+  <script>
+    // ================= Scroll listener for morphing header =================
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('header');
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // ================= Mobile Menu Toggle =================
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const inner = menu.firstElementChild;
+      if (menu.classList.contains('opacity-0')) {
+        menu.classList.remove('opacity-0', 'pointer-events-none');
+        inner.classList.remove('translate-x-full');
+      } else {
+        menu.classList.add('opacity-0', 'pointer-events-none');
+        inner.classList.add('translate-x-full');
+      }
+    }
+
+
+
+    // ================= Search Bar Interactivity =================
+    function focusSearch() {
+      const input = document.getElementById('hero-search-input');
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => input.focus(), 600);
+    }
+
+    function showSearchSuggestions() {
+      const suggestions = document.getElementById('search-suggestions');
+      const input = document.getElementById('hero-search-input').value;
+      if (input.trim().length > 0) {
+        suggestions.classList.remove('hidden');
+      } else {
+        suggestions.classList.add('hidden');
+      }
+    }
+
+    function selectSuggestion(topic) {
+      document.getElementById('hero-search-input').value = topic;
+      document.getElementById('search-suggestions').classList.add('hidden');
+      triggerSearch();
+    }
+
+    function triggerSearch() {
+      const val = document.getElementById('hero-search-input').value.toLowerCase();
+      document.getElementById('search-suggestions').classList.add('hidden');
+      
+      if (val.includes('cardiac') || val.includes('heart') || val.includes('cardiology')) {
+        switchSpecialty('laparoscopic');
+        scrollToElement('specialties');
+      } else if (val.includes('special')) {
+        scrollToElement('specialties');
+      } else if (val.includes('expert') || val.includes('doctor') || val.includes('shaikh') || val.includes('sharma') || val.includes('adalti')) {
+        scrollToElement('experts');
+      } else if (val.includes('prohealth') || val.includes('package') || val.includes('checkup')) {
+        scrollToElement('prohealth');
+      } else if (val.includes('location') || val.includes('address') || val.includes('map') || val.includes('direction')) {
+        scrollToElement('location');
+      } else if (val.includes('faq') || val.includes('question')) {
+        scrollToElement('faq');
+      } else if (val.includes('facility') || val.includes('infrastructure')) {
+        scrollToElement('facilities');
+      } else {
+        alert(`No results found for "${val}". Try searching for 'Cardiac', 'Experts', or 'ProHealth'.`);
+      }
+    }
+    
+    // Close suggestions if clicked outside
+    document.addEventListener('click', function(e) {
+      const suggestions = document.getElementById('search-suggestions');
+      const inputWrapper = document.getElementById('hero-search-input');
+      if (suggestions && !suggestions.contains(e.target) && e.target !== inputWrapper) {
+        suggestions.classList.add('hidden');
+      }
+    });
+
+    function scrollToElement(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // ================= Doctor Grid Sliding =================
+    let doctorPosition = 0;
+    function shiftDoctors(dir) {
+      const list = document.getElementById('doctor-list');
+      const maxShift = 2; // Maximum indices to shift on small viewports
+      if (dir === 'left') {
+        doctorPosition = Math.max(doctorPosition - 1, 0);
+      } else {
+        doctorPosition = Math.min(doctorPosition + 1, maxShift);
+      }
+      
+      if (window.innerWidth < 768) {
+        list.style.transform = `translateX(-${doctorPosition * 100}vw)`;
+      }
+    }
+
+    let currentShareDoctorName = "";
+    
+    function shareProfile(name) {
+      currentShareDoctorName = name;
+      document.getElementById('share-doctor-name').innerText = name;
+      
+      // Construct links
+      const shareUrl = window.location.href;
+      
+      // Facebook Link
+      document.getElementById('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+      
+      // X Link
+      const xText = `Check out Dr. ${name}'s profile at Har Sahay Hospital:`;
+      document.getElementById('share-x').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(xText)}&url=${encodeURIComponent(shareUrl)}`;
+      
+      // LinkedIn Link
+      document.getElementById('share-linkedin').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+      
+      // Show Modal with Animation
+      const modal = document.getElementById('share-modal');
+      const container = document.getElementById('share-modal-container');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        container.classList.remove('scale-95');
+        container.classList.add('scale-100');
+      }, 10);
+    }
+    
+    function closeShareModal() {
+      const modal = document.getElementById('share-modal');
+      const container = document.getElementById('share-modal-container');
+      modal.classList.add('opacity-0');
+      container.classList.remove('scale-100');
+      container.classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+    
+    function shareOnInstagram() {
+      // Copy URL first
+      navigator.clipboard.writeText(window.location.href);
+      alert("Instagram doesn't support direct web link sharing. The doctor's profile link has been copied to your clipboard so you can paste it in your Instagram bio or chat!");
+    }
+    
+    function copyShareLink() {
+      navigator.clipboard.writeText(window.location.href);
+      alert("Profile link copied to clipboard successfully!");
+    }
+
+    // ================= Specialties Tab Switching =================
+    const specialtyData = {
+      laparoscopic: {
+        title: "General & Laparoscopic Surgery",
+        desc: "Expert surgeons offering advanced laparoscopic and general procedures with precision and care for faster recovery.",
+        img: "specialty_laparoscopic.jpg",
+        procedures: [
+          "Advanced Laparoscopic Cholecystectomy",
+          "Hernia Repair Surgery (TAPP/TEP)",
+          "Appendectomy",
+          "Laser Haemorrhoidectomy (Piles)",
+          "Fissure and Fistula Surgery",
+          "Breast & Thyroid Surgery"
+        ]
+      },
+      orthopedic: {
+        title: "Orthopedic",
+        desc: "Comprehensive bone, joint, and spine care using modern, non-surgical and surgical orthopedic treatments.",
+        img: "specialty_orthopedic.jpg",
+        procedures: [
+          "Joint Replacement Surgery (Knee & Hip)",
+          "Arthroscopic Ligament Reconstruction (ACL/MCL)",
+          "Complex Fracture & Trauma Management",
+          "Spine and Disc Surgery",
+          "Arthritis and Joint Pain Care",
+          "Pediatric Orthopaedics"
+        ]
+      },
+      hand: {
+        title: "Hand Surgery",
+        desc: "Specialized care for hand injuries, deformities, and nerve conditions to restore strength and mobility.",
+        img: "specialty_hand.jpg",
+        procedures: [
+          "Microvascular Hand & Finger Replantation",
+          "Tendon and Nerve Repair of the Hand",
+          "Carpal Tunnel Release",
+          "Congenital Hand Deformity Correction",
+          "Tendon Transfer Surgeries",
+          "Hand Fracture Fixation"
+        ]
+      },
+      ent: {
+        title: "ENT & Rhinoplasty",
+        desc: "Advanced ear, nose, throat, and nasal cosmetic treatments combining medical expertise with aesthetic precision.",
+        img: "specialty_ent.jpg",
+        procedures: [
+          "Functional & Cosmetic Rhinoplasty",
+          "Endoscopic Sinus Surgery (FESS)",
+          "Microscopic Ear Surgery (Tympanoplasty)",
+          "Tonsillectomy & Adenoidectomy",
+          "Snoring and Sleep Apnea Treatment",
+          "Thyroid & Salivary Gland Surgery"
+        ]
+      },
+      neurosurgery: {
+        title: "Neurosurgery",
+        desc: "Specialized surgical care for complex brain, spine, and nerve conditions, utilizing state-of-the-art neuro-navigation and microscopic techniques.",
+        img: "specialty_neurosurgery.jpg",
+        procedures: [
+          "Brain Tumor Excision (Craniotomy)",
+          "Minimally Invasive Spine Surgery",
+          "Microdiscectomy for Slip Disc",
+          "Trigeminal Neuralgia Treatment",
+          "Traumatic Brain Injury Management",
+          "Peripheral Nerve Surgery"
+        ]
+      }
+    }
+
+    let activeSpecialty = 'cardiac';
+    let activeProcedureIndex = 0;
+
+    let currentSpecialtyKey = 'laparoscopic';
+    
+    function switchSpecialty(key) {
+      activeSpecialty = key;
+      currentSpecialtyKey = key;
+      activeProcedureIndex = 0;
+      const data = specialtyData[key];
+      
+      // Update middle feature card details
+      document.getElementById('specialty-img').src = data.img;
+      document.getElementById('specialty-title').innerText = data.title;
+      document.getElementById('specialty-desc').innerText = data.desc;
+      
+      // Update highlight procedure text
+      document.getElementById('procedure-highlight-text').innerText = data.procedures[0];
+      
+      // Update right panel list
+      const listContainer = document.getElementById('procedures-list-container');
+      listContainer.innerHTML = '';
+      data.procedures.forEach(proc => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center text-xs font-medium text-white/90 border-b border-white/10 pb-2';
+        li.innerHTML = `<span class="w-1.5 h-1.5 bg-hospital-teal rounded-full mr-2"></span> ${proc}`;
+        listContainer.appendChild(li);
+      });
+      
+      // Update active tab button style
+      const buttons = document.querySelectorAll('#specialty-tabs-list button');
+      buttons.forEach(btn => {
+        btn.className = 'tab-btn flex items-center justify-between p-5 border-l-4 border-transparent hover:bg-slate-50 transition-colors text-slate-600 w-full text-left';
+      });
+      
+      const activeBtn = document.getElementById(`btn-${key}`);
+      if (activeBtn) {
+        activeBtn.className = 'tab-btn flex items-center justify-between p-5 border-l-4 border-hospital-primary bg-slate-50 text-hospital-primary font-bold w-full text-left';
+      }
+      
+      // Update meet experts button text dynamically
+      const meetBtn = document.getElementById('meet-experts-highlight-btn');
+      if (meetBtn) {
+        const expertNames = {
+          laparoscopic: "General & Laparoscopic",
+          orthopedic: "Orthopedic",
+          hand: "Hand Surgery",
+          ent: "ENT & Rhinoplasty",
+          neurosurgery: "Neurosurgery"
+        };
+        meetBtn.innerHTML = `Meet Our ${expertNames[key]} Experts <span class="material-symbols-outlined text-sm ml-1.5">arrow_outward</span>`;
+      }
+    }
+
+    function openDoctorProfilePage() {
+      // Map specialty keys to doctor parameter keys in doctor_profile.html
+      const specialtyDoctorUrlMap = {
+        laparoscopic: 'manish-bansal',
+        orthopedic: 'ajeet-bagra',
+        hand: 'ajeet-bagra',
+        ent: 'mandhata-sharma',
+        neurosurgery: 'ajeet-bagra'
+      };
+      
+      const docKey = specialtyDoctorUrlMap[currentSpecialtyKey];
+      if (docKey) {
+        window.open(`doctor_profile.html?doc=${docKey}`, '_blank');
+      }
+    }
+
+    function shiftProcedure(dir) {
+      const procs = specialtyData[activeSpecialty].procedures;
+      if (dir === 'next') {
+        activeProcedureIndex = (activeProcedureIndex + 1) % procs.length;
+      } else {
+        activeProcedureIndex = (activeProcedureIndex - 1 + procs.length) % procs.length;
+      }
+      document.getElementById('procedure-highlight-text').innerText = procs[activeProcedureIndex];
+    }
+
+    function openSpecialtyBooking() {
+      const data = specialtyData[activeSpecialty];
+      openBookingModal(data.title);
+    }
+
+    // ================= Reviews Carousel Rotation =================
+    let currentReviewAngle = 0;
+    const reviewCards = [
+      document.getElementById('review-card-0'),
+      document.getElementById('review-card-1'),
+      document.getElementById('review-card-2')
+    ];
+
+    function rotateReviews(dir) {
+      if (dir === 'right') {
+        currentReviewAngle += 1;
+      } else {
+        currentReviewAngle -= 1;
+      }
+      
+      const count = reviewCards.length;
+      
+      reviewCards.forEach((card, index) => {
+        // Compute offset index from current rotation
+        const pos = (index - currentReviewAngle) % count;
+        const normalizedPos = pos < 0 ? pos + count : pos;
+        
+        if (normalizedPos === 0) {
+          // Front Center Card
+          card.style.transform = 'translate3d(0, 0, 100px) scale(1.05)';
+          card.style.zIndex = '30';
+          card.style.opacity = '1';
+        } else if (normalizedPos === 1) {
+          // Stacked Right
+          card.style.transform = 'translate3d(140px, 0, 0) scale(0.9) rotate(5deg)';
+          card.style.zIndex = '20';
+          card.style.opacity = '0.6';
+        } else {
+          // Stacked Left
+          card.style.transform = 'translate3d(-140px, 0, 0) scale(0.9) rotate(-5deg)';
+          card.style.zIndex = '20';
+          card.style.opacity = '0.6';
+        }
+      });
+    }
+
+    // ================= FAQ Accordion Toggling =================
+    function toggleFaq(element) {
+      const isActive = element.classList.contains('active');
+      
+      const allItems = document.querySelectorAll('.faq-item');
+      allItems.forEach(item => {
+        item.classList.remove('active');
+        const badge = item.querySelector('.faq-badge');
+        if (badge) {
+          badge.className = 'faq-badge flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-500 bg-white transition-all';
+        }
+        const arrow = item.querySelector('.faq-arrow');
+        if (arrow) {
+          arrow.innerText = 'arrow_outward';
+          arrow.className = 'faq-arrow material-symbols-outlined text-lg text-slate-400 group-hover:text-[#005f73] transition-all';
+        }
+        const title = item.querySelector('.faq-question');
+        if (title) {
+          title.className = 'faq-question text-sm md:text-base font-medium text-slate-600 group-hover:text-slate-800 transition-colors';
+        }
+        const bar = item.querySelector('div.w-16');
+        if (bar) {
+          bar.className = 'w-16 border-t-2 border-[#005f73]/20 group-hover:border-[#005f73] transition-colors mb-4';
+        }
+        const ans = item.querySelector('.faq-answer');
+        if (ans) {
+          ans.style.maxHeight = '0';
+        }
+      });
+      
+      if (!isActive) {
+        element.classList.add('active');
+        const badge = element.querySelector('.faq-badge');
+        if (badge) {
+          badge.className = 'faq-badge flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white bg-[#005f73] transition-all';
+        }
+        const arrow = element.querySelector('.faq-arrow');
+        if (arrow) {
+          arrow.innerText = 'arrow_upward';
+          arrow.className = 'faq-arrow material-symbols-outlined text-lg text-[#005f73] transition-all rotate-[-90deg]';
+        }
+        const title = element.querySelector('.faq-question');
+        if (title) {
+          title.className = 'faq-question text-sm md:text-base font-bold text-slate-800 transition-colors';
+        }
+        const bar = element.querySelector('div.w-16');
+        if (bar) {
+          bar.className = 'w-16 border-t-2 border-[#005f73] transition-colors mb-4';
+        }
+        const ans = element.querySelector('.faq-answer');
+        if (ans) {
+          ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+      }
+    }
+
+    // Initialize first active FAQ answer height on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      const activeFaq = document.querySelector('.faq-item.active');
+      if (activeFaq) {
+        const ans = activeFaq.querySelector('.faq-answer');
+        if (ans) {
+          ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+      }
+    });
+
+    // ================= Callback Form Processing & OTP countdown =================
+    let otpSent = false;
+    let otpCountdown = 30;
+    let countdownInterval;
+
+    function sendOTP() {
+      const phoneInput = document.getElementById('callback-phone');
+      if (!phoneInput.checkValidity()) {
+        alert('Please specify a valid 10-digit mobile number first.');
+        return;
+      }
+      
+      const otpBtn = document.getElementById('otp-btn');
+      const otpArea = document.getElementById('otp-input-area');
+      
+      otpSent = true;
+      otpArea.classList.remove('hidden');
+      alert(`OTP code '1234' sent to mobile number: ${phoneInput.value}`);
+      
+      otpBtn.disabled = true;
+      otpCountdown = 30;
+      otpBtn.innerText = `Retry in ${otpCountdown}s`;
+      
+      clearInterval(countdownInterval);
+      countdownInterval = setInterval(() => {
+        otpCountdown--;
+        if (otpCountdown <= 0) {
+          clearInterval(countdownInterval);
+          otpBtn.disabled = false;
+          otpBtn.innerText = 'Send OTP';
+        } else {
+          otpBtn.innerText = `Retry in ${otpCountdown}s`;
+        }
+      }, 1000);
+    }
+
+    function handleCallbackSubmit(e) {
+      e.preventDefault();
+      
+      if (!otpSent) {
+        alert('Please request OTP before submitting request.');
+        return;
+      }
+      
+      const otpVal = document.getElementById('callback-otp').value;
+      if (otpVal !== '1234') {
+        alert("Invalid OTP entered. Please enter '1234' to verify.");
+        return;
+      }
+      
+      document.getElementById('callback-form').classList.add('hidden');
+      document.getElementById('callback-success').classList.remove('hidden');
+    }
+
+    // ================= Footer Accordion Links Toggle =================
+    function toggleFooterLink(btn) {
+      const panel = btn.nextElementSibling;
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (panel.style.maxHeight && panel.style.maxHeight !== '0px') {
+        panel.style.maxHeight = '0px';
+        icon.style.transform = 'rotate(0deg)';
+      } else {
+        panel.style.maxHeight = '200px';
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // ================= Appointment Booking Modal =================
+    function openBookingModal(departmentName) {
+      document.getElementById('booking-dept-subtitle').innerText = `Department: ${departmentName}`;
+      
+      const modal = document.getElementById('booking-modal');
+      const inner = modal.firstElementChild;
+      
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      inner.classList.remove('scale-95');
+      
+      // Auto-set tomorrow's date in input
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowStr = tomorrow.toISOString().split('T')[0];
+      document.getElementById('booking-date').value = tomorrowStr;
+      document.getElementById('booking-date').min = tomorrowStr;
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      const inner = modal.firstElementChild;
+      
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      inner.classList.add('scale-95');
+      
+      // Reset form states
+      setTimeout(() => {
+        document.getElementById('booking-form').classList.remove('hidden');
+        document.getElementById('booking-success').classList.add('hidden');
+        document.getElementById('booking-name').value = '';
+        document.getElementById('booking-phone').value = '';
+      }, 300);
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('booking-name').value;
+      const dept = document.getElementById('booking-dept-subtitle').innerText.replace('Department: ', '');
+      const date = document.getElementById('booking-date').value;
+      const time = document.getElementById('booking-time').value;
+      const resId = 'HSH-' + Math.floor(10000 + Math.random() * 90000);
+      
+      // Format date for success screen
+      const formattedDate = new Date(date).toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+      
+      // Update success card
+      document.getElementById('success-name').innerText = name;
+      document.getElementById('success-dept').innerText = dept;
+      document.getElementById('success-schedule').innerText = `${formattedDate} at ${time}`;
+      document.getElementById('success-id').innerText = resId;
+      
+      // Transition display
+      document.getElementById('booking-form').classList.add('hidden');
+      document.getElementById('booking-success').classList.remove('hidden');
+    }
+
+    // ================= Floating Helper Care Bot Widget =================
+    let chatActive = false;
+    
+    function toggleChatWindow() {
+      const win = document.getElementById('chat-window');
+      const btn = document.getElementById('chat-widget-btn');
+      
+      if (win.classList.contains('hidden')) {
+        win.classList.remove('hidden');
+        setTimeout(() => {
+          win.classList.remove('opacity-0', 'translate-y-4', 'scale-95');
+        }, 50);
+        btn.querySelector('.material-symbols-outlined').innerText = 'close';
+      } else {
+        win.classList.add('opacity-0', 'translate-y-4', 'scale-95');
+        setTimeout(() => {
+          win.classList.add('hidden');
+        }, 300);
+        btn.querySelector('.material-symbols-outlined').innerText = 'chat_bubble';
+      }
+    }
+
+    function handleChatInputSubmit() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (text.length === 0) return;
+      
+      sendChatMessage(text, 'user');
+      input.value = '';
+      
+      // Bot response logic
+      setTimeout(() => {
+        let reply = "I'm sorry, I didn't quite catch that. Would you like me to connect you with registration or direct you to location guidance?";
+        const lText = text.toLowerCase();
+        
+        if (lText.includes('book') || lText.includes('appointment')) {
+          reply = "Sure! I can help you register for a specialist. Click here to open the registration screen: <button onclick='openBookingModal(\"General Medicine\");toggleChatWindow()' class='text-hospital-accent font-bold hover:underline block mt-1'>Open Booking Desk</button>";
+        } else if (lText.includes('emergency') || lText.includes('call') || lText.includes('number')) {
+          reply = "For immediate medical emergencies, please dial our emergency desk at <a href='tel:1066' class='text-red-500 font-bold hover:underline'>1066</a>. Ambulances are available 24/7.";
+        } else if (lText.includes('location') || lText.includes('where') || lText.includes('address')) {
+          reply = "Har Sahay Hospital is located at Pradhan Tower, Meena Wala Sirsi Rd, Kanakpura Bus Stand, Jaipur. <a href='#location' onclick='toggleChatWindow()' class='text-hospital-teal font-bold hover:underline block mt-1'>Show Map Location</a>";
+        }
+        
+        sendChatMessage(reply, 'bot');
+      }, 800);
+    }
+
+    function sendChatMessage(text, sender = 'user') {
+      const messagesContainer = document.getElementById('chat-messages');
+      const msg = document.createElement('div');
+      
+      if (sender === 'user') {
+        msg.className = 'bg-hospital-primary text-white p-3 rounded-xl shadow-sm max-w-[85%] self-end text-right leading-relaxed';
+        msg.innerText = text;
+      } else {
+        msg.className = 'bg-white p-3 rounded-xl shadow-sm border border-slate-100 max-w-[85%] self-start text-slate-700 leading-relaxed';
+        msg.innerHTML = text;
+      }
+      
+      messagesContainer.appendChild(msg);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+
+    
+    // Initialize the tab switcher details on load
+    switchSpecialty('laparoscopic');
+
+    // ================= Stats Counting Animation on Scroll =================
+    function animateCounters() {
+      const stats = document.querySelectorAll('.stat-number');
+      stats.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-target'));
+        const suffix = stat.getAttribute('data-suffix') || '';
+        const duration = 1800; // 1.8 seconds duration
+        const startTime = performance.now();
+        
+        function updateCount(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          
+          // Easing function (easeOutQuad)
+          const easeProgress = progress * (2 - progress);
+          
+          const currentVal = Math.floor(easeProgress * target);
+          stat.innerText = currentVal.toLocaleString() + suffix;
+          
+          if (progress < 1) {
+            requestAnimationFrame(updateCount);
+          } else {
+            stat.innerText = target.toLocaleString() + suffix;
+          }
+        }
+        requestAnimationFrame(updateCount);
+      });
+      
+      // Animate progress lines
+      const progressBars = document.querySelectorAll('.stat-progress');
+      progressBars.forEach(bar => {
+        const targetWidth = bar.getAttribute('data-width');
+        bar.style.transition = 'width 1.8s cubic-bezier(0.16, 1, 0.3, 1)';
+        bar.style.width = targetWidth;
+      });
+    }
+
+
+    // ================= ProHealth Packages Carousel Dynamic Switcher =================
+    const prohealthPackages = [
+      {
+        title: "ProHealth Comprehensive Well Women Program",
+        price: "₹ 14,900/-",
+        category: "Full Body",
+        desc: "Your ProHealth digital report is simple, clear, and easy to understand. It brings together test results, AI-powered risk assessment, and customized insights.",
+        details: "WithProHealth, care doesn't stop after your health check. Even after your healthcheck, your dedicated health mentor will guide you on diet, exercise.",
+        age: "20+",
+        gender: "Female",
+        location: "Jaipur Unit"
+      },
+      {
+        title: "ProHealth Advanced Heart Program",
+        price: "₹ 30,500/-",
+        category: "Cardiac / Heart",
+        desc: "Your ProHealth digital report is simple, clear, and easy to understand. It brings together test results, AI-powered risk assessment, and customized insights.",
+        details: "WithProHealth, care doesn't stop after your health check. Even after your healthcheck, your dedicated health mentor will guide you on diet, exercise.",
+        age: "18+",
+        gender: "Male / Female",
+        location: "Jaipur Unit"
+      },
+      {
+        title: "ProHealth Advanced Platinum Health Program",
+        price: "₹ 59,000/-",
+        category: "Full Body",
+        desc: "Your ProHealth digital report is simple, clear, and easy to understand. It brings together test results, AI-powered risk assessment, and customized insights.",
+        details: "WithProHealth, care doesn't stop after your health check. Even after your healthcheck, your dedicated health mentor will guide you on diet, exercise.",
+        age: "18+",
+        gender: "Male / Female",
+        location: "Jaipur Unit"
+      },
+      {
+        title: "ProHealth Advanced Whole Body Program",
+        price: "₹ 25,500/-",
+        category: "Full Body",
+        desc: "Your ProHealth digital report is simple, clear, and easy to understand. It brings together test results, AI-powered risk assessment, and customized insights.",
+        details: "WithProHealth, care doesn't stop after your health check. Even after your healthcheck, your dedicated health mentor will guide you on diet, exercise.",
+        age: "18+",
+        gender: "Male / Female",
+        location: "Jaipur Unit"
+      }
+    ];
+
+    let activePackageIdx = 0;
+    function switchProHealthPackage(idx) {
+      activePackageIdx = idx;
+      const pkg = prohealthPackages[idx];
+      
+      // Update elements
+      document.getElementById('prohealth-title').innerText = pkg.title;
+      document.getElementById('prohealth-price').innerText = pkg.price;
+      document.getElementById('prohealth-category').innerText = pkg.category;
+      document.getElementById('prohealth-desc').innerText = pkg.desc;
+      document.getElementById('prohealth-details').innerHTML = pkg.details + ' <span class="text-[#005f73] font-bold hover:underline cursor-pointer">View More</span>';
+      document.getElementById('prohealth-age').innerText = pkg.age;
+      document.getElementById('prohealth-gender').innerText = pkg.gender;
+      document.getElementById('prohealth-location').innerText = pkg.location;
+      
+      // Update booking button function argument
+      document.getElementById('prohealth-book-btn').setAttribute('onclick', `openBookingModal('${pkg.title}')`);
+      
+      // Update active dot styling
+      const dots = document.querySelectorAll('.prohealth-dot');
+      dots.forEach((dot, dIdx) => {
+        if (dIdx === idx) {
+          dot.className = 'prohealth-dot w-2.5 h-2.5 rounded-full bg-[#005f73] transition-all cursor-pointer';
+        } else {
+          dot.className = 'prohealth-dot w-2 h-2 rounded-full bg-slate-300 transition-all cursor-pointer hover:bg-slate-400';
+        }
+      });
+    }
+
+    // ================= Floating Quick Access Dock Scroll Trigger =================
+    window.addEventListener('scroll', function() {
+      const locationSection = document.getElementById('location');
+      if (locationSection) {
+        const rect = locationSection.getBoundingClientRect();
+        const dock = document.getElementById('quick-access-dock');
+        if (dock) {
+          // If the top of the location section enters the viewport (with 150px offset threshold)
+          if (rect.top <= window.innerHeight - 150) {
+            dock.classList.remove('opacity-0', '-translate-x-16', 'scale-95', 'pointer-events-none');
+            dock.classList.add('opacity-100', 'translate-x-0', 'scale-100', 'pointer-events-auto');
+          } else {
+            // Hide the dock when scrolled back above the Map section
+            dock.classList.remove('opacity-100', 'translate-x-0', 'scale-100', 'pointer-events-auto');
+            dock.classList.add('opacity-0', '-translate-x-16', 'scale-95', 'pointer-events-none');
+          }
+        }
+      }
+    });
+
+    // Scroll trigger observer
+    document.addEventListener('DOMContentLoaded', () => {
+      const statsSection = document.getElementById('stats-grid-container');
+      if (statsSection) {
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              animateCounters();
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        observer.observe(statsSection);
+      }
+    });
+  </script>
+
+  <!-- Floating Quick Access Dock (Appears on Scroll to Location, Positioned on Left with Vector Symbols) -->
+  <div id="quick-access-dock" class="fixed left-6 top-1/2 -translate-y-1/2 z-40 flex flex-col space-y-4 opacity-0 -translate-x-16 scale-95 pointer-events-none transition-all duration-500 ease-out">
+    
+    <!-- Button 1: Book an Appointment -->
+    <div class="group relative flex items-center justify-start">
+      <span class="absolute left-16 bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap">Book an Appointment</span>
+      <button onclick="openBookingModal('General Medicine')" class="w-18 h-18 rounded-full bg-[#f3fafc] hover:bg-[#e6f4f8] border border-slate-100 shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center overflow-hidden">
+        <img src="dock_doctor_avatar_v2.png" alt="Book Appointment Avatar" class="w-16 h-16 object-contain" />
+      </button>
+    </div>
+
+    <!-- Button 2: Find the Hospital -->
+    <div class="group relative flex items-center justify-start">
+      <span class="absolute left-16 bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap">Find the Hospital</span>
+      <button onclick="scrollToElement('location')" class="w-18 h-18 rounded-full bg-[#f3fafc] hover:bg-[#e6f4f8] border border-slate-100 shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center overflow-hidden">
+        <img src="dock_hospital_icon_v2.png" alt="Find Hospital Avatar" class="w-16 h-16 object-contain" />
+      </button>
+    </div>
+
+    <!-- Button 3: Book Health Checkup -->
+    <div class="group relative flex items-center justify-start">
+      <span class="absolute left-16 bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap">Book Health Checkup</span>
+      <button onclick="scrollToElement('prohealth')" class="w-18 h-18 rounded-full bg-[#f3fcf6] hover:bg-[#e6f7ed] border border-slate-100 shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center overflow-hidden">
+        <img src="dock_shield_icon_v2.png" alt="Book Health Checkup Avatar" class="w-16 h-16 object-contain" />
+      </button>
+    </div>
+
+    <!-- Button 4: Get Expert Opinion -->
+    <div class="group relative flex items-center justify-start">
+      <span class="absolute left-16 bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap">Get Expert Opinion</span>
+      <button onclick="toggleChatWindow()" class="w-18 h-18 rounded-full bg-[#fdfdf3] hover:bg-[#f8f8e0] border border-slate-100 shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center overflow-hidden">
+        <img src="dock_stethoscope_icon_v2.png" alt="Get Expert Opinion Avatar" class="w-16 h-16 object-contain" />
+      </button>
+    </div>
+
+    <!-- Button 5: Search -->
+    <div class="group relative flex items-center justify-start">
+      <span class="absolute left-16 bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-md opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none whitespace-nowrap">Search Specialties</span>
+      <button onclick="focusSearch()" class="w-14 h-14 rounded-full bg-[#f3fafc] border border-slate-100 shadow-lg hover:shadow-xl hover:scale-105 transition-all flex items-center justify-center">
+        <div class="w-10 h-10 rounded-full bg-[#ff8f20] hover:bg-[#e07b16] flex items-center justify-center text-white transition-colors">
+          <span class="material-symbols-outlined text-xl">search</span>
+        </div>
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- Share Profile Modal -->
+  <div id="share-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+    <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4 shadow-2xl border border-slate-100 transform scale-95 transition-transform duration-300" id="share-modal-container">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-lg font-bold text-slate-800" id="share-modal-title">Share Profile</h3>
+        <button onclick="closeShareModal()" class="text-slate-400 hover:text-slate-600 transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <p class="text-sm text-slate-500 mb-6">Choose a platform to share the profile of <span id="share-doctor-name" class="font-bold text-hospital-primary"></span>:</p>
+      
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        <!-- Facebook -->
+        <a id="share-facebook" target="_blank" href="#" class="flex flex-col items-center justify-center p-4 rounded-xl border border-slate-100 bg-slate-50 hover:bg-[#1877f2]/10 hover:border-[#1877f2]/20 hover:text-[#1877f2] transition-all group">
+          <svg class="w-8 h-8 mb-2 text-slate-500 group-hover:text-[#1877f2] transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          <span class="text-xs font-bold">Facebook</span>
+        </a>
+        
+        <!-- X (Twitter) -->
+        <a id="share-x" target="_blank" href="#" class="flex flex-col items-center justify-center p-4 rounded-xl border border-slate-100 bg-slate-50 hover:bg-black/10 hover:border-black/20 hover:text-black transition-all group">
+          <svg class="w-8 h-8 mb-2 text-slate-500 group-hover:text-black transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span class="text-xs font-bold">X (Twitter)</span>
+        </a>
+        
+        <!-- LinkedIn -->
+        <a id="share-linkedin" target="_blank" href="#" class="flex flex-col items-center justify-center p-4 rounded-xl border border-slate-100 bg-slate-50 hover:bg-[#0077b5]/10 hover:border-[#0077b5]/20 hover:text-[#0077b5] transition-all group">
+          <svg class="w-8 h-8 mb-2 text-slate-500 group-hover:text-[#0077b5] transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+          <span class="text-xs font-bold">LinkedIn</span>
+        </a>
+        
+        <!-- Instagram -->
+        <button id="share-instagram" onclick="shareOnInstagram()" class="flex flex-col items-center justify-center p-4 rounded-xl border border-slate-100 bg-slate-50 hover:bg-[#e1306c]/10 hover:border-[#e1306c]/20 hover:text-[#e1306c] transition-all group">
+          <svg class="w-8 h-8 mb-2 text-slate-500 group-hover:text-[#e1306c] transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          <span class="text-xs font-bold">Instagram</span>
+        </button>
+      </div>
+      
+      <button onclick="copyShareLink()" class="w-full py-3 bg-hospital-dim text-hospital-primary font-bold rounded-xl hover:bg-hospital-primary hover:text-white transition-colors flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-lg">content_copy</span> Copy Link to Clipboard
+      </button>
+    </div>
+  </div>
+
+</body>
+</html>

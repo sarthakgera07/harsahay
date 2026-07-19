@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Profile - Har Sahay Hospital</title>
+  <!-- Google Fonts Outfit -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <!-- Google Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hospital: {
+              primary: '#0a3d4a', // Dark Teal
+              teal: '#0082a5', // Main Teal
+              accent: '#f5b82e', // Warm Gold/Orange
+              bglight: '#f8f9fa',
+              surface: '#ffffff'
+            }
+          },
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-hospital-bglight text-slate-800 min-h-screen flex flex-col justify-between font-sans">
+
+  <!-- Header Navigation -->
+  <header class="bg-white shadow-sm border-b border-slate-100 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-1 leading-none group">
+        <img src="har_sahay_logo_v3.png" alt="Har Sahay Hospital Logo" class="h-20 w-20 object-contain" />
+        <div class="flex flex-col items-start">
+          <span class="text-xl font-extrabold text-hospital-primary tracking-tighter group-hover:text-hospital-teal transition-colors leading-none">HAR SAHAY</span>
+          <span class="text-[9px] font-bold text-hospital-teal tracking-[0.25em] mt-0.5 uppercase">Hospital</span>
+        </div>
+      </a>
+      <a href="index.html" class="inline-flex items-center text-xs font-bold text-hospital-teal hover:text-hospital-primary transition-all gap-1">
+        <span class="material-symbols-outlined text-sm">arrow_back</span> Back to Home
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Profile Content -->
+  <main class="max-w-5xl mx-auto px-6 py-12 w-full flex-1">
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100 grid grid-cols-1 md:grid-cols-12">
+      
+      <!-- Left side: Image & Availability Info -->
+      <div class="md:col-span-5 bg-hospital-primary relative p-8 flex flex-col justify-between text-white min-h-[400px]">
+        <div class="absolute inset-0 opacity-10 pointer-events-none overflow-hidden">
+          <svg class="w-full h-full text-white" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-50,150 C100,50 200,250 350,150" stroke="currentColor" stroke-width="2"/>
+            <path d="M-50,200 C100,100 200,300 350,200" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
+        
+        <div class="relative z-10 space-y-6">
+          <div class="aspect-square rounded-2xl overflow-hidden border-2 border-white/20 shadow-lg relative bg-white/5">
+            <img id="doctor-img" class="w-full h-full object-cover object-top" src="dr_ajeet_bagra.jpg" alt="Doctor Profile" />
+            <span class="absolute top-3 left-3 bg-emerald-500 text-white text-[9px] font-bold px-2 py-1 rounded-full flex items-center shadow-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-white mr-1 animate-pulse"></span> Available Today
+            </span>
+          </div>
+          
+          <div class="space-y-2">
+            <div class="text-[10px] uppercase font-bold text-hospital-accent tracking-wider">Clinical Station</div>
+            <div class="flex items-center gap-2 text-sm text-slate-200">
+              <span class="material-symbols-outlined text-lg text-hospital-accent">home_health</span>
+              <span>Jaipur Main Unit, Rajasthan</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-slate-200">
+              <span class="material-symbols-outlined text-lg text-hospital-accent">schedule</span>
+              <span>OPD Hours: 10:00 AM - 4:00 PM</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="relative z-10 pt-8 border-t border-white/10 mt-6 flex flex-col gap-3">
+          <a id="doctor-call" href="tel:+91-7427855417" class="w-full bg-[#f5b82e] hover:bg-[#e0a41d] text-hospital-primary font-bold py-3.5 rounded-xl text-center flex items-center justify-center gap-2 transition-all shadow-md">
+            <span class="material-symbols-outlined text-sm">call</span> Call Clinic Desk
+          </a>
+          <button onclick="scrollToBooking()" class="w-full border border-white/30 hover:bg-white/10 text-white font-bold py-3.5 rounded-xl text-center flex items-center justify-center gap-2 transition-all">
+            <span class="material-symbols-outlined text-sm">calendar_month</span> Book Appointment Slot
+          </button>
+        </div>
+      </div>
+      
+      <!-- Right side: Profile details, Credentials, & Booking Form -->
+      <div class="md:col-span-7 p-8 md:p-12 space-y-8 flex flex-col justify-between">
+        
+        <!-- Header Profile Info -->
+        <div class="space-y-4">
+          <span id="doctor-specialty" class="bg-hospital-teal/10 text-hospital-teal text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Orthopaedics</span>
+          <h1 id="doctor-name" class="text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight leading-tight">Dr. Ajeet Bagra</h1>
+          <p id="doctor-title" class="text-sm font-semibold text-slate-500">Consultant Joint Replacement & Orthopedic Surgeon</p>
+          <div class="flex flex-wrap gap-4 text-xs font-bold text-slate-400">
+            <span id="doctor-edu">MBBS, MS (Orthopaedic)</span>
+            <span>·</span>
+            <span id="doctor-exp">15+ Years Experience</span>
+          </div>
+        </div>
+        
+        <!-- Full Bio Section -->
+        <div class="space-y-3 border-t border-slate-100 pt-6">
+          <h3 class="text-xs uppercase tracking-wider font-bold text-hospital-primary">Professional Profile</h3>
+          <p id="doctor-bio" class="text-sm text-slate-500 leading-relaxed">
+            Dr. Ajeet Bagra is a highly accomplished orthopedic surgeon, specialized in advanced joint replacements, complex trauma cases, and microvascular hand surgeries. Formerly a senior consultant at SMS Hospital Jaipur, he is recognized for bringing international-standard surgical techniques to Rajasthan.
+          </p>
+        </div>
+        
+        <!-- Interactive Booking Form on Page -->
+        <div id="booking-area" class="bg-hospital-bglight rounded-2xl p-6 border border-slate-200 mt-6 space-y-4">
+          <h3 class="text-sm font-bold text-hospital-primary flex items-center gap-1">
+            <span class="material-symbols-outlined text-base">edit_calendar</span> Book Appointment Form
+          </h3>
+          
+          <form id="appointment-form" onsubmit="handleAppointmentSubmit(event)" class="space-y-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Patient Name</label>
+                <input required id="apt-name" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 outline-none focus:border-hospital-teal" placeholder="Enter patient name" type="text" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Mobile Number</label>
+                <input required id="apt-phone" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 outline-none focus:border-hospital-teal" placeholder="Enter 10-digit number" type="tel" pattern="[0-9]{10}" />
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Preferred Date</label>
+                <input required id="apt-date" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 outline-none focus:border-hospital-teal text-slate-500" type="date" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">Preferred Slot</label>
+                <select required id="apt-slot" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 outline-none focus:border-hospital-teal text-slate-500">
+                  <option value="">Select slot</option>
+                  <option value="morning">Morning (10:00 AM - 12:00 PM)</option>
+                  <option value="noon">Noon (12:00 PM - 02:00 PM)</option>
+                  <option value="afternoon">Afternoon (02:00 PM - 04:00 PM)</option>
+                </select>
+              </div>
+            </div>
+            
+            <button type="submit" class="w-full bg-hospital-teal hover:bg-hospital-primary text-white font-bold py-3 rounded-lg text-center transition-all shadow-md">
+              Confirm Appointment Booking
+            </button>
+          </form>
+          
+          <div id="booking-success" class="hidden text-center py-6 space-y-2">
+            <span class="material-symbols-outlined text-emerald-500 text-4xl">check_circle</span>
+            <h4 class="font-bold text-slate-800 text-sm">Appointment Requested Successfully!</h4>
+            <p class="text-xs text-slate-500">Our desk will contact you shortly to confirm your time slot.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-100 py-8 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-6">
+      © 2026 Har Sahay Hospital. All Rights Reserved. Clinical Clarity & Compassion.
+    </div>
+  </footer>
+
+  <!-- JavaScript Dynamic Logic -->
+  <script>
+    // Doctor database profiles
+    const doctorsDB = {
+      'ajeet-bagra': {
+        name: "Dr. Ajeet Bagra",
+        title: "Consultant Joint Replacement & Orthopedic Surgeon",
+        specialty: "Orthopaedics",
+        edu: "MBBS, MS (Orthopaedic)",
+        exp: "15+ Years Experience",
+        bio: "Dr. Ajeet Bagra is a highly accomplished orthopedic surgeon, specialized in advanced joint replacements, complex trauma cases, and microvascular hand surgeries. Formerly a senior consultant at SMS Hospital Jaipur, he is recognized for bringing international-standard surgical techniques to Rajasthan.",
+        img: "dr_ajeet_bagra.jpg"
+      },
+      'mandhata-sharma': {
+        name: "Dr. Mandhata Sharma",
+        title: "Senior ENT & Rhinoplasty Surgeon",
+        specialty: "ENT & Rhinoplasty",
+        edu: "MBBS, MS ENT (MAMC, Delhi)",
+        exp: "12+ Years Experience",
+        bio: "Dr. Mandhata Sharma is a pioneer in endoscopic sinus surgeries and aesthetic rhinoplasty. Having trained at the prestigious Maulana Azad Medical College (MAMC), Delhi, he offers precise surgical and cosmetic corrections for nose, throat, and sinus conditions.",
+        img: "dr_mandhata_sharma.jpg"
+      },
+      'pramod': {
+        name: "Dr. Pramod",
+        title: "Senior Consultant Pediatrician",
+        specialty: "Pediatrics",
+        edu: "MBBS (LHMC, Delhi), MD Pediatrics (UCMS & GTB, Delhi)",
+        exp: "10+ Years Experience",
+        bio: "Dr. Pramod has extensive experience managing pediatric emergencies, neonatal intensive care, and child development. He served as a Senior Resident at AIIMS Delhi and Consultant at Max Hospital, delivering compassionate medical care to children.",
+        img: "dr_pramod.jpg"
+      },
+      'manish-bansal': {
+        name: "Dr. Manish Bansal",
+        title: "Consultant General & Laparoscopic Surgeon",
+        specialty: "General & Laparoscopic Surgery",
+        edu: "MBBS, MS General Surgery",
+        exp: "14+ Years Experience",
+        bio: "Dr. Manish Bansal specializes in minimally invasive laparoscopic and laser procedures. He performs advanced gallbladder, hernia, appendicitis, and laser colorectal surgeries, ensuring minimal discomfort and faster recovery times for patients.",
+        img: "dr_manish_bansal.jpg"
+      },
+      'dharmendra': {
+        name: "Dr. Dharmendra",
+        title: "Consultant Physiotherapist & Rehabilitation Specialist",
+        specialty: "General Medicine",
+        edu: "BPTh, MPTh (Cardio-Pulmonary)",
+        exp: "8+ Years Experience",
+        bio: "Dr. Dharmendra leads the physical rehabilitation unit at Har Sahay Hospital. He specializes in orthopedic post-surgical recovery, spinal rehab, neurological therapy, and athletic conditioning, helping patients restore strength and mobility.",
+        img: "dr_dharmendra.jpg"
+      }
+    };
+
+    // Parse URL parameter ?doc=
+    const urlParams = new URLSearchParams(window.location.search);
+    const docKey = urlParams.get('doc') || 'ajeet-bagra'; // fallback to dr ajeet
+
+    const docData = doctorsDB[docKey];
+    if (docData) {
+      document.getElementById('doctor-name').innerText = docData.name;
+      document.getElementById('doctor-title').innerText = docData.title;
+      document.getElementById('doctor-specialty').innerText = docData.specialty;
+      document.getElementById('doctor-edu').innerText = docData.edu;
+      document.getElementById('doctor-exp').innerText = docData.exp;
+      document.getElementById('doctor-bio').innerText = docData.bio;
+      document.getElementById('doctor-img').src = docData.img;
+      document.getElementById('doctor-img').alt = docData.name;
+    }
+
+    // Scroll helper
+    function scrollToBooking() {
+      document.getElementById('booking-area').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Submit handler
+    function handleAppointmentSubmit(event) {
+      event.preventDefault();
+      document.getElementById('appointment-form').classList.add('hidden');
+      document.getElementById('booking-success').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

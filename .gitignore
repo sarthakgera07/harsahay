@@ -1,0 +1,9 @@
+# Ignore scratch and backup directories
+stitch_jeewan_hospital_modern_website/
+
+# Ignore logs
+*.log
+
+# Ignore local system/OS files
+Thumbs.db
+.DS_Store
